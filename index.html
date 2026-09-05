@@ -1398,22 +1398,17 @@ V['a-sheet']=()=>{
    '<div class="row" style="margin-top:10px"><button class="btn btn-sm btn-out" id="btnEp">엔드포인트 저장</button>'+
    '<button class="btn btn-sm '+(SHEET.autoSend?'btn-primary':'btn-out')+'" id="btnAuto">자동 전송 '+(SHEET.autoSend?'끄기':'켜기')+'</button>'+
    '<button class="btn btn-sm btn-accent" id="btnSyncAll">시트 전체 동기화</button></div>'+
-   '<div class="err" style="margin-top:12px">claude.ai 아티팩트 화면에서는 보안 정책상 외부 요청이 차단되어 자동 전송이 발사되지 않습니다. 이때는 위 <b>복사 / CSV</b>를 쓰세요. <b>ongifood.kr 등 자체 도메인에 배포하면 그대로 동작합니다.</b></div>'+
-   '<details class="acc" style="margin-top:12px"><summary>구글 시트에 붙여넣을 Apps Script 코드 보기</summary><div class="ans"><pre>'+esc(
-'function doPost(e){\n'+
-'  var p = JSON.parse(e.postData.contents);\n'+
-'  var sh = SpreadsheetApp.openById(p.spreadsheetId).getSheets()[0];\n'+
-'  var last = sh.getLastRow();\n'+
-'  sh.getRange(last + 1, 1, 1, p.row.length).setValues([p.row]);\n'+
-'  return ContentService.createTextOutput(JSON.stringify({ok:true}))\n'+
-'    .setMimeType(ContentService.MimeType.JSON);\n'+
-'}\n\n'+
-'// 배포 방법\n'+
-'// 1) 시트에서 확장 프로그램 > Apps Script 열기\n'+
-'// 2) 위 코드 붙여넣고 저장\n'+
-'// 3) 배포 > 새 배포 > 유형: 웹 앱\n'+
-'// 4) 실행 사용자: 나 / 액세스 권한: 모든 사용자\n'+
-'// 5) 생성된 /exec URL 을 위 입력칸에 붙여넣기')+'</pre></div></details></div>'+
+   '<div class="ok" style="margin-top:12px">이 화면을 <b>ongifood.kr</b> 에서 열었다면 자동 전송이 실제로 동작합니다 — 거래 상태가 바뀔 때마다 시트에 기록됩니다. claude.ai 아티팩트처럼 외부 요청이 CSP 로 막힌 화면에서는 큐에만 쌓이니 위 <b>복사 / CSV</b> 를 쓰세요.</div>'+
+   '<details class="acc" style="margin-top:12px"><summary>구글 시트 Apps Script 연결 방법</summary><div class="ans">'+
+   '<p>붙여넣을 코드는 저장소의 <code>apps-script/ledger.gs</code> 한 파일입니다. 헤더 자동 생성, <code>item_id</code> 기준 멱등 갱신(같은 거래는 행이 늘지 않고 갱신됨), 거래 상태 검증, 동시 쓰기 잠금이 들어 있습니다.</p>'+
+   '<p style="margin-top:10px;word-break:break-all"><a href="https://github.com/sohee-bot/ongifood/blob/main/apps-script/ledger.gs" target="_blank" rel="noopener">github.com/sohee-bot/ongifood → apps-script/ledger.gs</a></p>'+
+   '<ol style="margin:10px 0 0 18px;padding:0;line-height:1.9">'+
+   '<li>시트에서 확장 프로그램 → Apps Script 열기</li>'+
+   '<li><code>ledger.gs</code> 내용을 전부 붙여넣고 저장</li>'+
+   '<li>배포 → 새 배포 → 유형: 웹 앱</li>'+
+   '<li>실행 사용자: 나 / 액세스 권한: 모든 사용자</li>'+
+   '<li>생성된 <code>/exec</code> URL 을 위 입력칸에 붙여넣기</li>'+
+   '</ol></div></details></div>'+
    '<div class="scroll" style="margin-top:16px"><table><thead><tr>'+SHEET.headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
    rows.map(r=>'<tr>'+r.map((c,n)=>'<td'+(n===9?' class="td-status"':'')+'>'+(n===9?sbadge(c):esc(c))+'</td>').join('')+'</tr>').join('')+
    '</tbody></table></div>'+
