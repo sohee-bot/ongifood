@@ -10,10 +10,8 @@
 | 연동 대상 시트 | `1fqyAiyTqvXsU3_uvUgWXR2avEgsVOTjZ2LGwnaBaXKY` |
 
 > **아티팩트 사본**
-> `claude.ai/code/artifact/5ace3eeb-…` (비공개) 는 2026-09-05 에 이 저장소 내용으로
-> 맞춰 두었습니다. 로고는 `/assets/` 를 읽지 못하는 아티팩트 CSP 때문에 data URI 로
-> 인라인되어 있습니다. **정본은 이 저장소이고 아티팩트는 수동 사본이므로**,
-> `index.html` 을 고치면 아티팩트는 자동으로 따라오지 않습니다.
+> `claude.ai/code/artifact/5ace3eeb-…` (비공개) 는 이 저장소 내용의 사본입니다.
+> 정본은 저장소이며, `index.html` 을 고치면 **§6 의 절차로 아티팩트도 함께 갱신**합니다.
 
 ## 1. 거래 상태 알고리즘
 
@@ -138,6 +136,31 @@ main 에 푸시 → Vercel 이 자동 배포 → ongifood.kr
 - `vercel.json` 이 보안 헤더(CSP · HSTS · X-Frame-Options 등)를 담당합니다.
   **이 파일을 지우면 라이브에서 헤더가 조용히 사라지고, 시트 연동도 CSP 에 막힙니다.**
 - 롤백: Vercel → Deployments → 이전 배포의 ⋯ → Promote to Production.
+
+### 아티팩트 사본 갱신 (index.html 을 고칠 때마다)
+
+```bash
+powershell -File tools/build-artifact.ps1
+```
+
+`dist/artifact.html` 이 나옵니다. 이 파일을 Artifact 도구로 아래 URL 에 게시합니다.
+
+```
+https://claude.ai/code/artifact/5ace3eeb-aedb-4d54-a358-b9e03b40b393
+```
+
+- 게시할 때 `favicon` 은 넘기지 마세요 — 기존 아이콘(🧡🥐)이 유지됩니다.
+- 게시 자체는 자동화할 수 없습니다. git 훅이 Artifact 도구를 호출할 방법이 없어서,
+  **저장소 푸시와 별개로 사람이나 Claude 가 한 번 더 게시**해야 합니다.
+  이 저장소로 작업하는 Claude 세션은 `index.html` 을 고치면 이 단계까지 하도록
+  약속되어 있습니다.
+- 스크립트가 하는 일: 아티팩트 호스트가 직접 넣어 주는 `<html>`/`<head>`/charset/
+  viewport 태그를 걷어내고, 아티팩트 CSP 가 막는 `/assets/` 로고를 data URI 로
+  인라인합니다. 인라인되지 않은 에셋 참조가 남으면 오류를 내고 멈춥니다.
+- `dist/` 는 생성물이라 커밋하지 않습니다.
+
+> 이 저장소의 `.ps1` 파일은 **UTF-8 BOM** 으로 저장해야 합니다. Windows PowerShell
+> 5.1 은 BOM 이 없으면 스크립트를 ANSI 로 읽어 한글 주석에서 파싱이 깨집니다.
 
 ## 7. 로고 · 에셋
 

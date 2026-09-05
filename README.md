@@ -11,8 +11,15 @@
 index.html          랜딩 페이지 + 데모 앱 (단일 파일, 빌드 단계 없음)
 assets/             로고 · 아이콘 · OG 이미지
 apps-script/        구글 시트 거래 원장 수신용 Apps Script
+tools/              아티팩트 사본 빌드 스크립트
 vercel.json         보안 헤더 (CSP 등)
 HANDOVER.md         인수인계 문서 — 거래 상태 규칙, 시트 연동, 주의사항
+```
+
+`index.html` 을 고쳤다면 아티팩트 사본도 함께 갱신합니다 (HANDOVER.md §6):
+
+```bash
+powershell -File tools/build-artifact.ps1
 ```
 
 빌드 도구나 의존성이 없습니다. `index.html` 안에 마크업 · CSS · 자바스크립트 ·
