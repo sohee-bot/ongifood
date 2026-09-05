@@ -162,7 +162,43 @@ https://claude.ai/code/artifact/5ace3eeb-aedb-4d54-a358-b9e03b40b393
 > 이 저장소의 `.ps1` 파일은 **UTF-8 BOM** 으로 저장해야 합니다. Windows PowerShell
 > 5.1 은 BOM 이 없으면 스크립트를 ANSI 로 읽어 한글 주석에서 파싱이 깨집니다.
 
-## 7. 로고 · 에셋
+## 7. 사장님용 리플렛 (인쇄물)
+
+| | |
+|---|---|
+| 원고 | `leaflet/index.html` — A4 4면, 1240×1754px @150dpi |
+| 인쇄용 PDF | `leaflet/온기-사장님-안내-리플렛.pdf` — A4 209.9×297.0mm |
+| Canva | <https://www.canva.com/d/Su5wUnYPV4_kWMo> (편집) |
+
+원본은 `온기_ONGI_사장님_사용설명서.docx` 의 10개 절이며, 4면으로 재편집했습니다.
+색은 `index.html` 의 토큰을 그대로 쓰되 **서체는 전부 고딕(Noto Sans KR)** 입니다 —
+홈페이지 제목용 Jua 는 인쇄 가독성이 떨어져 의도적으로 쓰지 않았습니다.
+
+### 고칠 때
+
+1. `leaflet/index.html` 을 고친다.
+2. 브라우저에서 네 면 모두 `scrollHeight == clientHeight` 인지 확인한다 (넘치면 잘림).
+3. 헤드리스 크롬으로 PDF 를 다시 뽑는다:
+   ```
+   chrome --headless=new --no-pdf-header-footer --print-to-pdf="leaflet/온기-사장님-안내-리플렛.pdf" "file:///.../leaflet/index.html"
+   ```
+4. Canva 사본까지 갱신하려면 PDF 를 jsDelivr 주소로 임포트한다 (아래 주의 참고).
+
+### 주의 — Canva 반입 경로
+
+- Canva **무료 플랜은 MCP 의 AI 디자인 생성이 막혀 있습니다.** `generate-design` 은
+  design_type 과 무관하게 실패합니다.
+- HTML 직접 임포트도 안 됩니다. raw.githubusercontent.com 과 jsDelivr 모두 HTML 을
+  `text/plain` 으로 내려주어 Canva 가 형식을 인식하지 못합니다.
+- 그래서 **PDF 를 jsDelivr 로 올려 임포트**합니다 (jsDelivr 는 PDF 를 `application/pdf`
+  로 내려줌):
+  `https://cdn.jsdelivr.net/gh/sohee-bot/ongifood@<커밋>/leaflet/<파일명>.pdf`
+- **임포트하면 한글 띄어쓰기가 군데군데 사라집니다.** PDF 는 낱말 사이를 공백 문자가
+  아니라 좌표 이동으로 표현하는데, Canva 추출기가 이를 공백으로 되살리지 못하기
+  때문입니다. 임포트 후 반드시 네 면의 텍스트를 훑고 붙어 버린 곳을 고쳐야 합니다.
+  (2026-09-05 반입 때 20곳 정도였습니다.)
+
+## 8. 로고 · 에셋
 
 | 파일 | 쓰는 곳 |
 |---|---|
@@ -176,7 +212,7 @@ https://claude.ai/code/artifact/5ace3eeb-aedb-4d54-a358-b9e03b40b393
 여백을 잘라 다시 만든 것이 위 파일들이며, 어두운 배경용은 워드마크(`#5A3425`)를
 크림색(`#F7F0E6`)으로 치환한 판본입니다.
 
-## 8. 2026-09-05 변경 내역
+## 9. 2026-09-05 변경 내역
 
 커밋 `bb70535` 및 후속 커밋:
 
@@ -191,7 +227,7 @@ https://claude.ai/code/artifact/5ace3eeb-aedb-4d54-a358-b9e03b40b393
 - 관리자 → 시트 화면의 Apps Script 안내를 실제 배포본에 맞게 정정
   (기존 인라인 코드는 헤더 처리·멱등성이 없는 초기 버전이었음)
 
-## 9. 후속 단계
+## 10. 후속 단계
 
 1. §5 의 공개 쓰기 문제 정리 (넷 중 하나 선택)
 2. `DEMO_MODE = false` 로 전환 (어댑터 · 데모 인증 · 마커 · 초기화 버튼이 한 스위치로 묶여 있음)
@@ -202,7 +238,7 @@ https://claude.ai/code/artifact/5ace3eeb-aedb-4d54-a358-b9e03b40b393
 6. 그 시점에 필수가 되는 보안 항목: 서버측 권한 검사, 시트 공유 범위 최소화,
    서비스 계정 키의 환경변수 분리
 
-## 10. 되돌리기
+## 11. 되돌리기
 
 ```bash
 cd "C:/Users/user/Downloads/BOLDLAB/ongifood"
