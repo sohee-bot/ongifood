@@ -3,8 +3,8 @@
 
   · 화면용이 아니라 인쇄·Canva 반입용입니다. ongifood.kr 배포에는 포함되지
     않습니다 (.vercelignore).
-  · 페이지마다 data-document-role="page" 가 붙어 있어야 Canva 임포터가
-    한 장씩 분리해 가져갑니다. page 요소는 서로 중첩되면 안 됩니다.
+  · 각 면의 최상위 div 에 Canva 임포터용 페이지 표시 속성(data-document-role)
+    이 붙어 있어야 한 장씩 분리되어 들어갑니다. 면끼리 중첩되면 안 됩니다.
   · 색은 index.html 의 디자인 토큰과 같은 값을 씁니다.
   · 서체는 홈페이지의 제목용 Jua(둥근 장식체) 대신 전부 고딕(Noto Sans KR)
     입니다 — 인쇄 가독성 우선 요청에 따른 의도적 차이입니다.
