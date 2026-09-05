@@ -82,6 +82,17 @@ tr:last-child td{border-bottom:0}
 
 .pagenum{position:absolute;left:88px;bottom:46px;font-size:17px;color:var(--muted);letter-spacing:.02em}
 .foot{position:absolute;right:88px;bottom:46px;font-size:17px;color:var(--muted);font-weight:500}
+
+/* ---- 인쇄 / PDF ----
+   본문은 1240×1754px(A4 @150dpi)로 짜여 있으므로, 인쇄할 때는 96dpi 기준
+   A4 폭(793.7px)에 맞도록 0.640081 배로 줄인다. transform 이 아니라 zoom 을
+   쓰는 이유는 zoom 만 레이아웃 상자를 실제로 줄여 페이지 나눔이 맞기 때문. */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .page{margin:0;zoom:0.640081;box-shadow:none;break-after:page;page-break-after:always}
+  .page:last-of-type{break-after:auto;page-break-after:auto}
+}
 </style>
 
 <!-- ============================ 1면 · 표지 ============================ -->
