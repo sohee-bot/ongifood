@@ -1,0 +1,10 @@
+# 리플렛은 인쇄·Canva 반입용 원고라 ongifood.kr 에 올리지 않는다.
+# (저장소에는 남아 있어야 Canva 임포터가 raw URL 로 가져갈 수 있다)
+leaflet/
+
+# 문서와 도구도 배포에 포함할 이유가 없다
+apps-script/
+tools/
+dist/
+HANDOVER.md
+README.md

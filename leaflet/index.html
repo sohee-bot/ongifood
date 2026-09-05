@@ -1,0 +1,366 @@
+<!--
+  온기 ON:GI — 사장님용 입점·이용 안내 리플렛 (A4 4페이지)
+
+  · 화면용이 아니라 인쇄·Canva 반입용입니다. ongifood.kr 배포에는 포함되지
+    않습니다 (.vercelignore).
+  · 페이지마다 data-document-role="page" 가 붙어 있어야 Canva 임포터가
+    한 장씩 분리해 가져갑니다. page 요소는 서로 중첩되면 안 됩니다.
+  · 색은 index.html 의 디자인 토큰과 같은 값을 씁니다.
+  · 서체는 홈페이지의 제목용 Jua(둥근 장식체) 대신 전부 고딕(Noto Sans KR)
+    입니다 — 인쇄 가독성 우선 요청에 따른 의도적 차이입니다.
+  · 판형 1240×1754px = A4 210×297mm @150dpi. 1pt ≈ 2.083px.
+    (본문 21px ≈ 10pt, 캡션 18px ≈ 8.6pt)
+  · 문안을 고치면 페이지가 넘치는지 반드시 확인할 것:
+      document.querySelectorAll('.page') 로 scrollHeight - clientHeight 가 0 인지.
+-->
+<title>온기 ON:GI 사장님 안내 리플렛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#FF9442; --brand-deep:#F27C1E; --accent:#FCF16F; --accent-deep:#F3E13A;
+  --ink:#000000; --paper:#FFFFFF;
+  --tint-o:#FFF4EA; --tint-y:#FFFBD6;
+  --line:#E3DED4; --muted:#6B6459;
+  --dark:#0B0A09; --dark-fg:#FFFFFF; --dark-muted:#B9B2A6;
+  --gothic:'Noto Sans KR','Malgun Gothic','맑은 고딕',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#8d8d8d;font-family:var(--gothic);color:var(--ink);
+  font-weight:400;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+
+/* ---- A4 페이지 ---- */
+.page{width:1240px;height:1754px;background:var(--paper);position:relative;
+  overflow:hidden;margin:0 auto 40px;padding:72px 88px}
+.page.pad0{padding:0}
+
+/* ---- 타이포 ---- */
+h1{font-size:100px;font-weight:900;line-height:1.13;letter-spacing:-.035em}
+h2{font-size:50px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
+h3{font-size:30px;font-weight:700;line-height:1.32;letter-spacing:-.02em}
+h4{font-size:25px;font-weight:700;line-height:1.38;letter-spacing:-.015em}
+p{font-size:21px;line-height:1.66}
+.lead{font-size:23px;line-height:1.68}
+.small{font-size:18px;line-height:1.58;color:var(--muted)}
+.tiny{font-size:16px;line-height:1.52;color:var(--muted)}
+b,strong{font-weight:700}
+
+/* ---- 조각 ---- */
+.badge{display:inline-block;background:var(--accent);color:#000;border-radius:999px;
+  padding:10px 26px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.badge.dark{background:#000;color:#fff}
+.badge.line{background:transparent;border:2px solid var(--line);color:var(--muted);font-weight:500}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:26px 30px}
+.card.tint{background:var(--tint-o);border-color:#F3E4D4}
+.card.yel{background:var(--tint-y);border-color:var(--accent-deep)}
+.eyebrow{display:inline-block;background:var(--accent);color:#000;border-radius:999px;
+  padding:9px 24px;font-size:19px;font-weight:700}
+.rule{height:2px;background:var(--line);border:0;margin:28px 0}
+.stack>*+*{margin-top:12px}
+.row{display:flex;gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.num{font-size:36px;font-weight:900;color:var(--brand-deep);line-height:1;letter-spacing:-.03em}
+.stat{font-size:78px;font-weight:900;line-height:1;letter-spacing:-.045em}
+.ico{width:50px;height:50px;flex:0 0 50px}
+ul{list-style:none}
+li{position:relative;padding-left:30px;font-size:21px;line-height:1.6;margin-top:10px}
+li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:12px;
+  border-radius:50%;background:var(--brand)}
+
+/* ---- 밴드 ---- */
+.band-dark{background:var(--dark);color:var(--dark-fg)}
+.band-dark .small,.band-dark .tiny{color:var(--dark-muted)}
+
+/* ---- 표 ---- */
+table{width:100%;border-collapse:collapse}
+td{text-align:left;padding:11px 18px;border-bottom:2px solid var(--line);
+  font-size:20px;line-height:1.48;vertical-align:top}
+td.k{font-weight:700;white-space:nowrap;width:260px;background:var(--tint-o)}
+tr:last-child td{border-bottom:0}
+
+.pagenum{position:absolute;left:88px;bottom:46px;font-size:17px;color:var(--muted);letter-spacing:.02em}
+.foot{position:absolute;right:88px;bottom:46px;font-size:17px;color:var(--muted);font-weight:500}
+</style>
+
+<!-- ============================ 1면 · 표지 ============================ -->
+<div class="page pad0" style="background:var(--brand)" data-document-role="page" data-label="표지">
+  <div style="padding:118px 88px 0">
+    <img src="https://ongifood.kr/assets/logo-h-light.png" alt="온기 ON:GI" width="551" height="151" style="height:72px;width:auto;display:block">
+
+    <div style="margin-top:72px">
+      <span class="badge">오늘 안 팔리면, 내일은 쓰레기</span>
+      <h1 style="margin-top:32px">남은 온기가<br>이웃의 한 끼가<br>됩니다</h1>
+      <p class="lead" style="margin-top:34px;max-width:21em;font-weight:500">
+        영업 종료 직전, 동네 가게의 남은 음식을 이웃에게 반값에.
+        버려질 재고가 매출이 되고, 그 수익의 10%는 동네에 남습니다.
+      </p>
+    </div>
+
+    <div style="background:var(--tint-o);border-radius:28px;padding:34px;margin-top:104px">
+      <div class="card" style="display:flex;align-items:center;gap:24px;border:0">
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="34" width="52" height="12" rx="6" fill="#000"/><path d="M14 34c0-10 8-17 18-17s18 7 18 17z" fill="#FF9442"/><circle cx="24" cy="27" r="3.5" fill="#FCF16F"/><circle cx="34" cy="24" r="3.5" fill="#FCF16F"/><circle cx="42" cy="28" r="3.5" fill="#FCF16F"/></svg>
+        <div style="flex:1">
+          <h4>오늘의 마감 쟁반</h4>
+          <p class="small" style="margin-top:4px">사진 1장 + 쟁반당 단가만 정하면 등록 끝</p>
+        </div>
+        <span class="badge">5,000원</span>
+      </div>
+      <div class="grid2" style="margin-top:20px">
+        <div class="card" style="text-align:center;border:0">
+          <svg class="ico" style="margin:0 auto" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#FCF16F"/><circle cx="32" cy="32" r="24" fill="none" stroke="#000" stroke-width="4"/><path d="M32 18v15l10 6" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/></svg>
+          <h4 style="margin-top:12px">30분 단위</h4>
+          <p class="small">픽업 시간 예약</p>
+        </div>
+        <div class="card" style="text-align:center;border:0">
+          <svg class="ico" style="margin:0 auto" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="26" width="48" height="26" rx="8" fill="#FCF16F"/><rect x="8" y="26" width="48" height="8" rx="4" fill="#000"/><path d="M32 26c-6-10-18-8-18 0" fill="none" stroke="#FF9442" stroke-width="5"/><path d="M32 26c6-10 18-8 18 0" fill="none" stroke="#FF9442" stroke-width="5"/><circle cx="32" cy="42" r="6" fill="#FF9442"/></svg>
+          <h4 style="margin-top:12px">10% 기부</h4>
+          <p class="small">현금으로 전달</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:54px;border-top:2px solid rgba(0,0,0,.16);padding-top:24px">
+      <div style="font-size:18px;font-weight:700;opacity:.6;letter-spacing:.03em">이 안내서에 담긴 것</div>
+      <div style="display:flex;gap:38px;margin-top:16px">
+        <div style="flex:1">
+          <div style="font-size:21px;font-weight:900">02</div>
+          <div style="font-size:18px;font-weight:500;margin-top:2px;line-height:1.46">왜 온기인가<br>사장님께 무엇이 좋은가</div>
+        </div>
+        <div style="flex:1">
+          <div style="font-size:21px;font-weight:900">03</div>
+          <div style="font-size:18px;font-weight:500;margin-top:2px;line-height:1.46">이용 방법 4단계<br>거래 상태 규칙</div>
+        </div>
+        <div style="flex:1">
+          <div style="font-size:21px;font-weight:900">04</div>
+          <div style="font-size:18px;font-weight:500;margin-top:2px;line-height:1.46">정산 · 수수료 · 위생<br>10% 기부 구조</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:88px;right:88px;bottom:70px;display:flex;
+              justify-content:space-between;align-items:flex-end">
+    <div>
+      <div style="font-size:27px;font-weight:700">사장님을 위한 입점·이용 안내서</div>
+      <div style="font-size:22px;font-weight:500;opacity:.72;margin-top:5px">성수동 파일럿 · 첫 달 수수료 0원</div>
+    </div>
+    <div style="font-size:26px;font-weight:700">ongifood.kr</div>
+  </div>
+</div>
+
+<!-- ==================== 2면 · 왜 온기인가 / 사장님 혜택 ==================== -->
+<div class="page" data-document-role="page" data-label="왜 온기인가">
+  <span class="eyebrow">우리가 푸는 문제</span>
+  <h2 style="margin-top:20px">음식은 남고,<br>식탁은 비어 있습니다.</h2>
+  <p class="lead" style="margin-top:20px;max-width:34em">
+    문 닫기 한 시간 전의 빵, 오늘까지인 떡. 그로부터 500m 안 어딘가에는
+    오늘 한 끼를 걱정하는 이웃이 있습니다. 두 문제는 아주 가깝지만,
+    이어 줄 통로가 없었습니다.
+  </p>
+
+  <ul style="margin-top:18px;max-width:36em">
+    <li>매장은 <b>마감이 되어서야</b> 얼마가 남는지 알고, 알릴 수단은 전화뿐입니다.</li>
+    <li>이웃은 어디서 언제 싸게 살 수 있는지 <b>알 방법이 없습니다.</b></li>
+    <li>지역아동센터는 <b>받을 곳이 있다는 사실 자체를</b> 모릅니다.</li>
+  </ul>
+
+  <div class="band-dark" style="border-radius:24px;padding:32px 36px;margin-top:26px;
+       display:flex;align-items:center;gap:36px">
+    <div class="stat" style="color:var(--accent);white-space:nowrap">548만 톤</div>
+    <p class="small">해마다 버려지는 국내 음식물 쓰레기.<br>
+      온기는 그 <b style="color:#fff">마지막 1마일</b>을 잇습니다.</p>
+  </div>
+
+  <div class="card yel" style="margin-top:20px">
+    <p style="font-size:23px;font-weight:500;line-height:1.62">
+      “퇴근길에 3,000원짜리 빵 쟁반을 받아왔어요. 식비도 줄었지만,
+      버려질 뻔한 걸 제가 먹었다는 게 더 좋더라고요.”
+    </p>
+    <p class="small" style="margin-top:10px">— 성북구, 68세 이용자 김○○님 · 인터뷰 각색</p>
+  </div>
+
+  <hr class="rule" style="margin:22px 0 18px">
+
+  <span class="eyebrow">사장님</span>
+  <h2 style="margin-top:18px">버리던 걸로 수익이 됩니다</h2>
+
+  <div class="stack" style="margin-top:22px">
+    <div class="card" style="display:flex;gap:22px;align-items:center;padding:14px 26px">
+      <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30c0-9 7-15 24-15s24 6 24 15v11a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#FF9442"/><path d="M14 30c0-6 5-9 18-9s18 3 18 9" fill="#FCF16F"/><circle cx="24" cy="36" r="2.6" fill="#000"/><circle cx="34" cy="40" r="2.6" fill="#000"/><circle cx="43" cy="34" r="2.6" fill="#000"/></svg>
+      <div><h4>폐기 비용이 매출로</h4>
+        <p class="small" style="margin-top:3px">잔식 판매로 하루 매출을 한 번 더 만듭니다.</p></div>
+    </div>
+    <div class="card" style="display:flex;gap:22px;align-items:center;padding:14px 26px">
+      <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="22" width="48" height="28" rx="8" fill="#FF9442"/><rect x="8" y="22" width="48" height="8" rx="4" fill="#000"/><rect x="16" y="34" width="13" height="10" rx="3" fill="#FCF16F"/><rect x="34" y="34" width="13" height="10" rx="3" fill="#FFF4EA"/><rect x="26" y="12" width="12" height="10" rx="5" fill="#FCF16F"/></svg>
+      <div><h4>등록은 1분</h4>
+        <p class="small" style="margin-top:3px">사진 1장과 쟁반당 단가만. 품목을 하나하나 적지 않습니다.</p></div>
+    </div>
+    <div class="card" style="display:flex;gap:22px;align-items:center;padding:14px 26px">
+      <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#FCF16F"/><circle cx="32" cy="32" r="24" fill="none" stroke="#000" stroke-width="4"/><path d="M32 18v15l10 6" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/></svg>
+      <div><h4>픽업 시간은 따로</h4>
+        <p class="small" style="margin-top:3px">영업시간과 별도로 정해, 마감 준비 중에도 부담이 없습니다.</p></div>
+    </div>
+    <div class="card" style="display:flex;gap:22px;align-items:center;padding:14px 26px">
+      <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20 12 8h40l4 12z" fill="#FF9442"/><rect x="10" y="20" width="44" height="34" rx="5" fill="#FCF16F"/><rect x="18" y="30" width="14" height="24" rx="3" fill="#000"/><rect x="38" y="30" width="12" height="11" rx="3" fill="#FFF4EA"/></svg>
+      <div><h4>안 팔리면 자동 정리</h4>
+        <p class="small" style="margin-top:3px">시스템이 알아서 폐기 처리해, 따로 관리할 것이 남지 않습니다.</p></div>
+    </div>
+  </div>
+
+  <div class="band-dark" style="border-radius:20px;padding:22px 30px;margin-top:20px;
+       display:flex;align-items:center;justify-content:space-between;gap:22px">
+    <div style="font-size:28px;font-weight:900;color:var(--accent);white-space:nowrap">첫 달 수수료 0원</div>
+    <p class="small" style="text-align:right">동네 ‘착한 가게’로 — 기부 내역이 투명하게 공개됩니다</p>
+  </div>
+
+  <div class="pagenum">2</div><div class="foot">온기 ON:GI · 사장님 안내서</div>
+</div>
+
+<!-- ==================== 3면 · 이용 방법 / 거래 상태 ==================== -->
+<div class="page" data-document-role="page" data-label="이용 방법">
+  <span class="eyebrow">이용 방법</span>
+  <h2 style="margin-top:20px">복잡한 거 하나도 없어요</h2>
+  <p class="lead" style="margin-top:16px">등록 1분, 픽업 5분. 마감 직전의 음식이 버려지지 않는 마지막 1마일.</p>
+
+  <div class="stack" style="margin-top:26px">
+    <div class="card">
+      <div class="num">01</div>
+      <h3 style="margin-top:6px">사진 1장으로 등록</h3>
+      <p class="small" style="margin-top:7px">
+        남은 음식을 쟁반·바구니 단위로 찍어 올립니다. 품목·수량·무게(예: 베이커리 쟁반 · 2개 · 800g),
+        제공 가격(예: 12,000원 → 5,000원), 픽업 가능 시간(예: 18:30~21:30)을 넣으면
+        거래가 <b>‘대기’</b> 상태로 등록됩니다.
+      </p>
+    </div>
+    <div class="card">
+      <div class="num">02</div>
+      <h3 style="margin-top:6px">이웃의 예약 접수</h3>
+      <p class="small" style="margin-top:7px">
+        근처 이웃이 픽업 가능 시간 안에서 <b>30분 단위</b>로 방문 시간을 고르고 결제하면
+        거래가 <b>‘예약’</b>으로 바뀌고, 이웃에게 6자리 픽업번호가 발급됩니다.
+      </p>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <h3 style="margin-top:6px">픽업번호 확인, 완료</h3>
+      <p class="small" style="margin-top:7px">
+        예약한 시간에 방문한 이웃이 <b>6자리 픽업번호</b>를 보여 주면,
+        사장님은 화면에서 그 거래를 <b>‘완료’</b>로 바꿉니다.
+      </p>
+    </div>
+    <div class="card">
+      <div class="num">04</div>
+      <h3 style="margin-top:6px">취소는 자동 재판매</h3>
+      <p class="small" style="margin-top:7px">
+        픽업 마감 <b>30분 전까지</b> 취소되면 거래가 다시 <b>‘대기’</b>로 풀려 다른 이웃이 가져갑니다.
+        그 이후의 취소·노쇼는 <b>‘취소’</b>로 자동 폐기되고, 결제 금액은 이웃에게 환불됩니다.
+      </p>
+    </div>
+  </div>
+
+  <hr class="rule" style="margin:22px 0 18px">
+
+  <h2 style="font-size:40px">거래 상태는 네 가지뿐입니다</h2>
+  <div class="row" style="margin-top:18px;align-items:center;gap:12px;flex-wrap:wrap">
+    <span class="badge">대기</span>
+    <span style="font-size:24px;color:var(--muted)">→</span>
+    <span class="badge dark">예약</span>
+    <span style="font-size:24px;color:var(--muted)">→</span>
+    <span class="badge" style="background:#1f7a3d;color:#fff">완료</span>
+    <span style="font-size:20px;color:var(--muted);margin-left:10px">또는</span>
+    <span class="badge line">취소 · 폐기</span>
+  </div>
+
+  <table style="margin-top:20px">
+    <tr><td class="k">대기</td><td>등록이 끝난 상태. 이웃 누구나 예약할 수 있습니다.</td></tr>
+    <tr><td class="k">예약</td><td>이웃이 픽업 시간을 고르고 결제를 마친 상태. 6자리 픽업번호 발급.</td></tr>
+    <tr><td class="k">완료</td><td>픽업번호를 확인하고 수령이 끝난 상태.</td></tr>
+    <tr><td class="k">취소 · 폐기</td><td>마감 30분 이후의 취소나 노쇼. 결제액은 환불되며 <b>매장 손실이 아닙니다.</b></td></tr>
+  </table>
+
+  <div class="band-dark" style="border-radius:22px;padding:20px 30px;margin-top:18px">
+    <h4 style="color:var(--accent)">30분 규칙</h4>
+    <p class="small" style="margin-top:7px">
+      픽업 마감 <b style="color:#fff">30분 전까지</b> 취소되면 다른 이웃에게 다시 열리고,
+      그 이후는 자동으로 폐기 처리됩니다. <b style="color:#fff">사장님이 따로 대응하실 일은 없습니다.</b>
+    </p>
+  </div>
+
+  <div class="pagenum">3</div><div class="foot">온기 ON:GI · 사장님 안내서</div>
+</div>
+
+<!-- ==================== 4면 · 정산 / 기부 / 시작하기 ==================== -->
+<div class="page" data-document-role="page" data-label="정산과 기부">
+  <span class="eyebrow">정산과 수수료</span>
+  <h2 style="margin-top:20px">조건은 이게 전부입니다</h2>
+
+  <table style="margin-top:24px">
+    <tr><td class="k">수수료</td><td><b>첫 달 0원</b>, 이후 판매 수수료 5%</td></tr>
+    <tr><td class="k">정산 주기</td><td>매주 화요일 · 전주 월~일 판매분 기준</td></tr>
+    <tr><td class="k">등록 방식</td><td>품목을 하나하나 적지 않고, 쟁반 단위 사진 1장 + 단가만</td></tr>
+    <tr><td class="k">픽업 예약 단위</td><td>30분 단위로 이웃이 방문 시간 선택</td></tr>
+    <tr><td class="k">취소 기준</td><td>픽업 마감 30분 전까지. 이후는 자동 폐기, 결제액 환불</td></tr>
+    <tr><td class="k">기부</td><td>판매 수익의 <b>10%</b>를 현금으로 적립</td></tr>
+  </table>
+  <p class="tiny" style="margin-top:12px">
+    위 수치는 현재 서비스 기준 안내이며, 실제 정책은 지역·시기에 따라 운영팀과의 협의로 조정될 수 있습니다.
+  </p>
+
+  <div class="card tint" style="margin-top:24px">
+    <h4>위생·품질 기준</h4>
+    <ul style="margin-top:4px">
+      <li>모든 상품은 <b>당일 생산분만</b> 등록할 수 있습니다.</li>
+      <li>소비기한과 보관 방법은 등록 단계에서 <b>필수 입력</b>입니다.</li>
+      <li>소비기한이 픽업 종료보다 이른 상품은 <b>시스템이 등록을 막습니다</b> — 실수로 올려도 걸러집니다.</li>
+    </ul>
+  </div>
+
+  <hr class="rule" style="margin:22px 0 18px">
+
+  <span class="eyebrow">기부처</span>
+  <h2 style="margin-top:18px">10%는 현금으로, 동네에 남습니다</h2>
+  <p class="lead" style="margin-top:16px;max-width:36em">
+    음식을 배달하면 비용과 위생 위험이 커집니다. 그래서 온기는 음식을 옮기는 대신,
+    판매 수익의 10%를 현금으로 적립해 지역에 전달합니다.
+  </p>
+
+  <div class="row" style="margin-top:22px;gap:16px">
+    <div class="card" style="flex:1;padding:22px 22px">
+      <div class="num" style="font-size:28px">적립</div>
+      <p class="small" style="margin-top:6px">거래가 완료될 때마다 판매 수익의 10%가 자동으로 쌓입니다.</p>
+    </div>
+    <div class="card" style="flex:1;padding:22px 22px">
+      <div class="num" style="font-size:28px">전달</div>
+      <p class="small" style="margin-top:6px">매월 초, 지역 아동센터·시니어센터에 현금으로 전달합니다.</p>
+    </div>
+    <div class="card" style="flex:1;padding:22px 22px">
+      <div class="num" style="font-size:28px">공개</div>
+      <p class="small" style="margin-top:6px">기부처·금액·사용처·증빙번호를 앱에 전부 공개합니다.</p>
+    </div>
+  </div>
+  <p class="tiny" style="margin-top:12px">
+    수혜자의 개인정보는 어떤 형태로도 수집하거나 표시하지 않습니다.
+    사장님이 재고를 등록하는 행위 자체가 곧 지역 아동·시니어 지원으로 이어지며, 별도의 서류 작업은 없습니다.
+  </p>
+
+  <div class="band-dark" style="position:absolute;left:0;right:0;bottom:0;padding:48px 88px 56px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:36px">
+      <div style="flex:1">
+        <h2 style="color:#fff;font-size:38px">지금 시작하기</h2>
+        <p class="small" style="margin-top:12px;max-width:27em">
+          입점은 사진 1장과 쟁반당 단가를 정하는 것에서 시작합니다.
+          오늘 마감 예정인 재고부터 가볍게 등록해 보세요 —
+          <b style="color:var(--accent)">첫 달은 수수료가 없습니다.</b>
+        </p>
+        <p class="tiny" style="margin-top:14px">
+          서비스 확인 · 데모 체험 &nbsp;<b style="color:#fff">ongifood.kr</b><br>
+          문의 · 고객센터 &nbsp;<b style="color:#fff">평일 10:00–18:00</b>
+        </p>
+      </div>
+      <img src="https://ongifood.kr/assets/logo-h-light.png" alt="온기 ON:GI" width="551" height="151" style="height:58px;width:auto;display:block;margin-top:4px">
+    </div>
+  </div>
+
+</div>
