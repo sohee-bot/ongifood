@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="영업 종료 직전 동네 가게의 남은 음식을 반값에. 픽업 시간을 30분 단위로 예약하고, 판매 수익의 10%는 현금으로 지역 기부처에 전달됩니다.">
+<meta name="theme-color" content="#FF9442">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://ongifood.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="온기 ON:GI">
+<meta property="og:title" content="온기 ON:GI — 남은 온기가 이웃의 한 끼가 됩니다">
+<meta property="og:description" content="영업 종료 직전 동네 가게의 남은 음식을 반값에. 판매 수익의 10%는 현금으로 지역 기부처에 전달됩니다.">
+<meta property="og:url" content="https://ongifood.kr/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF9442'/%3E%3Cpath d='M32 50S12 38 12 25a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 13-20 25-20 25z' fill='%23FCF16F'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"온기 ON:GI","url":"https://ongifood.kr/","inLanguage":"ko-KR",
+"description":"동네 가게의 마감 음식을 이웃의 한 끼로 잇는 지역 식품 자원순환 서비스"}
+</script>
+<title>온기 ON:GI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============ design tokens (design/tokens.css 와 동일) ============ */
+:root{
+  --brand:#FF9442; --brand-deep:#F27C1E; --accent:#FCF16F; --accent-deep:#F3E13A;
+  --ink:#000000; --paper:#FFFFFF; --on-brand:#000000;
+  --tint-o:#FFF4EA; --tint-y:#FFFBD6;
+  --line:#E3DED4; --muted:#6B6459; --field:#F3F0EA;
+  --dark:#0B0A09; --dark-fg:#FFFFFF; --dark-muted:#B9B2A6;
+  --r-card:24px; --r-sm:14px; --r-pill:999px;
+  --sh:0 8px 24px rgba(0,0,0,.08); --sh-hi:0 14px 34px rgba(0,0,0,.14);
+  --wrap:1200px; --gut:clamp(20px,5vw,80px);
+  --sect:clamp(72px,9vw,120px);
+  --t:180ms; --t-rev:300ms; --ease:cubic-bezier(.2,.7,.3,1);
+  --ff-d:'Jua','Noto Sans KR',system-ui,sans-serif;
+  --ff-b:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,-apple-system,sans-serif;
+  --ok-bg:#eaf7ee; --ok-fg:#14532d;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#141210; --ink:#F6F2EB; --tint-o:#241a12; --tint-y:#221e12;
+  --line:#37312A; --muted:#A69E91; --field:#221F1B; --dark:#000000;
+  --sh:0 8px 24px rgba(0,0,0,.5); --sh-hi:0 14px 34px rgba(0,0,0,.65);
+  --ok-bg:#0f2a19; --ok-fg:#a7e8bf;
+}}
+:root[data-theme="dark"]{
+  --paper:#141210; --ink:#F6F2EB; --tint-o:#241a12; --tint-y:#221e12;
+  --line:#37312A; --muted:#A69E91; --field:#221F1B; --dark:#000000;
+  --sh:0 8px 24px rgba(0,0,0,.5); --sh-hi:0 14px 34px rgba(0,0,0,.65);
+  --ok-bg:#0f2a19; --ok-fg:#a7e8bf;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ff-b);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.d{font-family:var(--ff-d);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand-deep);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ============ layout ============ */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut);width:100%}
+.sect{padding:var(--sect) 0}
+.band-o{background:var(--brand);color:var(--on-brand)}
+.band-y{background:var(--accent);color:var(--on-brand)}
+.band-to{background:var(--tint-o)}
+.band-ty{background:var(--tint-y)}
+.band-ink{background:var(--dark);color:var(--dark-fg)}
+.band-ink .muted{color:var(--dark-muted)}
+.grid2{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
+@media(min-width:900px){.grid2{grid-template-columns:1fr 1fr}.grid2.rev>*:first-child{order:2}}
+.eyebrow{display:inline-block;background:var(--accent);color:#000;border-radius:var(--r-pill);padding:7px 16px;font-size:14px;font-weight:800}
+.band-y .eyebrow{background:#000;color:var(--accent)}
+h1{font-size:clamp(2.6rem,8vw,5.5rem)}
+h2{font-size:clamp(2rem,5vw,3.4rem)}
+h3{font-size:clamp(1.15rem,2.4vw,1.5rem)}
+.lead{font-size:clamp(1rem,1.6vw,1.18rem);line-height:1.7;max-width:46ch}
+.muted{color:var(--muted)}
+.stack>*+*{margin-top:22px}
+
+/* ============ buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid transparent;border-radius:var(--r-pill);
+  padding:15px 30px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;
+  transition:transform var(--t) var(--ease),background var(--t),box-shadow var(--t);background:transparent}
+.btn:hover{transform:scale(1.03)}
+.btn:active{transform:scale(.99)}
+.btn-primary{background:var(--brand);color:#000}
+.btn-primary:hover{background:var(--brand-deep)}
+.btn-accent{background:var(--accent);color:#000}
+.btn-accent:hover{background:var(--accent-deep)}
+.btn-ink{background:#000;color:#fff}
+.btn-ink:hover{background:#231f1b}
+.btn-out{border-color:currentColor}
+.btn-out:hover{background:rgba(0,0,0,.06)}
+.band-ink .btn-out:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:9px 18px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ============ cards / bits ============ */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh);
+  transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease);overflow:hidden}
+.card.hov:hover{transform:translateY(-4px);box-shadow:var(--sh-hi)}
+.pad{padding:22px}
+.badge{display:inline-block;background:var(--accent);color:#000;border-radius:var(--r-pill);padding:4px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.badge.dark{background:#000;color:#fff}
+.badge.line{background:transparent;border:1.5px solid var(--line);color:var(--muted)}
+.chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:var(--r-pill);padding:8px 15px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all var(--t)}
+.chip[aria-pressed="true"],.chip.on{background:var(--brand);border-color:var(--brand);color:#000}
+.field{width:100%;border:2px solid var(--line);background:var(--field);color:var(--ink);border-radius:var(--r-pill);padding:13px 20px;font:inherit;font-size:15px}
+.field:focus{outline:none;border-color:var(--brand)}
+select.field,textarea.field{border-radius:var(--r-sm)}
+textarea.field{min-height:88px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.thumb{aspect-ratio:4/3;background:var(--tint-o);display:grid;place-items:center}
+.thumb svg{width:64%;height:auto}
+.price{font-family:var(--ff-d);font-size:1.5rem;letter-spacing:-.02em}
+.strike{color:var(--muted);text-decoration:line-through;font-size:14px}
+.cards{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1080px){.cards{grid-template-columns:repeat(4,1fr)}}
+.rail{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 2px 18px;max-width:100%}
+.rail>*{flex:0 0 78%;max-width:300px;scroll-snap-align:start}
+@media(min-width:760px){.rail>*{flex:0 0 300px}}
+.stat{font-family:var(--ff-d);font-size:clamp(2.4rem,6vw,4.2rem);line-height:1;letter-spacing:-.03em}
+.stats{display:grid;gap:28px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:820px){.stats{grid-template-columns:repeat(4,1fr)}}
+.steps{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:700px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.steps{grid-template-columns:repeat(4,1fr)}}
+.num{font-family:var(--ff-d);font-size:2rem;color:var(--brand-deep)}
+.ul{list-style:none;padding:0;margin:0}
+.ul li{position:relative;padding-left:26px;margin-top:12px}
+.ul li::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-radius:50%;background:var(--brand)}
+.band-ink .ul li::before{background:var(--accent)}
+.acc{border-top:1px solid var(--line)}
+.acc:last-of-type{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-weight:800;font-size:clamp(1rem,2vw,1.15rem);position:relative}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--ff-d);font-size:1.6rem;color:var(--brand-deep)}
+.acc[open] summary::after{content:"−"}
+.acc .ans{padding:0 0 22px;color:var(--muted);max-width:70ch}
+.note{font-size:13px;color:var(--muted)}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+
+/* ============ reveal motion ============ */
+.rev{opacity:0;transform:translateY(18px);transition:opacity var(--t-rev) var(--ease),transform var(--t-rev) var(--ease)}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .rev{opacity:1;transform:none}
+}
+
+/* ============ header / footer ============ */
+#hero>.wrap{min-height:auto}
+@media(min-width:1024px){#hero{display:grid;align-items:center;min-height:min(86vh,880px)}#hero>.wrap{width:100%}}
+#hdr{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:1px solid var(--line)}
+@supports (background:color-mix(in srgb,red 50%,transparent)){#hdr{background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px)}}
+#hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.logo{font-family:var(--ff-d);font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo .mk{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:#000;font-size:.85rem}
+#nav{display:none;gap:26px;font-size:15px;font-weight:700}
+#nav a{text-decoration:none}
+#nav a:hover{color:var(--brand-deep)}
+@media(min-width:900px){#nav{display:flex}}
+footer{background:var(--dark);color:var(--dark-fg);padding:64px 0 40px}
+.fgrid{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:760px){.fgrid{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+footer a{color:var(--dark-muted);text-decoration:none;display:block;margin-top:10px;font-size:15px}
+footer a:hover{color:var(--accent)}
+.fh{font-weight:800;font-size:15px}
+
+/* ============ demo app shell ============ */
+#app{display:none;position:fixed;inset:0;z-index:80;background:var(--paper);overflow-y:auto}
+body.appon{overflow:hidden}
+body.appon #app{display:block}
+#appbar{position:sticky;top:0;z-index:20;background:var(--dark);color:var(--dark-fg);padding:10px 0}
+#appbar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rolebar{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px}
+.role{border:1.5px solid #4a443b;background:transparent;color:var(--dark-fg);border-radius:var(--r-pill);padding:7px 14px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all var(--t)}
+.role.on{background:var(--brand);border-color:var(--brand);color:#000}
+#demoflag{background:var(--accent);color:#000;border-radius:var(--r-pill);padding:5px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+#navbar{background:var(--tint-o);border-bottom:1px solid var(--line);position:sticky;top:52px;z-index:19}
+#navbar .wrap{display:flex;gap:7px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.view{display:none;padding:26px 0 90px}
+.view.on{display:block}
+.vh{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.vt{font-family:var(--ff-d);font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.02em}
+.panel{border:1px solid var(--line);border-radius:var(--r-card);padding:20px;background:var(--paper);box-shadow:var(--sh)}
+.panels{display:grid;gap:16px}
+@media(min-width:900px){.panels.two{grid-template-columns:1fr 1fr}.panels.three{grid-template-columns:repeat(3,1fr)}}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800;background:var(--tint-o);white-space:nowrap}
+.scroll{overflow-x:auto;border-radius:var(--r-sm);border:1px solid var(--line)}
+.state{border:2px dashed var(--line);border-radius:var(--r-card);padding:40px 22px;text-align:center;color:var(--muted)}
+.err{border:2px solid var(--brand-deep);background:var(--tint-o);color:var(--ink);border-radius:var(--r-sm);padding:14px 16px;font-size:14.5px;font-weight:600}
+.ok{border:2px solid #1f7a3d;background:var(--ok-bg);color:var(--ok-fg);border-radius:var(--r-sm);padding:12px 16px;font-size:14px;font-weight:700}
+.steps4{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.st{flex:1;min-width:74px;text-align:center;border-radius:var(--r-sm);padding:10px 6px;font-size:12.5px;font-weight:800;background:var(--field);color:var(--muted)}
+.st.done{background:var(--accent);color:#000}
+.st.cur{background:var(--brand);color:#000}
+.code{font-family:var(--ff-d);font-size:clamp(2.4rem,9vw,3.6rem);letter-spacing:.18em;text-align:center;background:var(--tint-y);border-radius:var(--r-card);padding:22px 10px;border:2px solid var(--accent-deep)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(12px);background:#000;color:#fff;border-radius:var(--r-pill);
+  padding:13px 24px;font-weight:700;font-size:15px;z-index:120;opacity:0;pointer-events:none;transition:opacity var(--t),transform var(--t);max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.feat{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.feat{grid-template-columns:repeat(3,1fr)}}
+.feat button{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--r-card);padding:18px;cursor:pointer;box-shadow:var(--sh);transition:transform var(--t) var(--ease),box-shadow var(--t)}
+.feat button:hover{transform:translateY(-4px);box-shadow:var(--sh-hi)}
+.feat .fid{font-size:12px;font-weight:800;color:var(--brand-deep);letter-spacing:.04em}
+.feat h4{margin:6px 0 6px;font-family:var(--ff-d);font-size:1.1rem;font-weight:800}
+.feat p{font-size:14px;color:var(--muted);line-height:1.55}
+pre{background:var(--field);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.65;margin:0}
+</style>
+<style>
+/* ===== 2차 반영: 사진 업로드 · 예약 슬롯 · 거래 상태 · 데모 시계 ===== */
+.photo{width:100%;height:200px;object-fit:cover;display:block;border-radius:0}
+.card .photo{border-radius:0}
+.drop{border:2px dashed var(--line);border-radius:var(--r-card);background:var(--field);overflow:hidden;margin-top:10px;min-height:120px;display:grid;place-items:center;transition:border-color var(--t),background var(--t)}
+.drop.over{border-color:var(--brand);background:var(--tint-o)}
+.drop .photo{height:220px}
+.badge.ok-b{background:#1f7a3d;color:#fff}
+.chip.slot{min-width:76px;justify-content:center;font-variant-numeric:tabular-nums}
+#clockbar{display:flex;align-items:center;gap:6px}
+#clockbar .clk{font-family:var(--ff-d);font-size:1.05rem;color:var(--accent);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+#clockbar .role{padding:5px 10px;font-size:12.5px}
+td.td-status{white-space:nowrap}
+table{font-variant-numeric:tabular-nums}
+.donors{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:700px){.donors{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.donors{grid-template-columns:repeat(4,1fr)}}
+.band-ink .card{background:#181512;border-color:#332d26;color:var(--dark-fg)}
+.band-ink .card .note{color:var(--dark-muted)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-bread" viewBox="0 0 64 64"><path d="M8 30c0-9 7-15 24-15s24 6 24 15v11a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#FF9442"/><path d="M14 30c0-6 5-9 18-9s18 3 18 9" fill="#FCF16F"/><circle cx="24" cy="36" r="2.6" fill="#000"/><circle cx="34" cy="40" r="2.6" fill="#000"/><circle cx="43" cy="34" r="2.6" fill="#000"/></symbol>
+<symbol id="i-rice" viewBox="0 0 64 64"><rect x="9" y="20" width="46" height="26" rx="10" fill="#FCF16F"/><rect x="16" y="12" width="14" height="14" rx="6" fill="#FF9442"/><rect x="34" y="12" width="14" height="14" rx="6" fill="#FF9442"/><rect x="9" y="40" width="46" height="6" rx="3" fill="#000"/></symbol>
+<symbol id="i-sand" viewBox="0 0 64 64"><path d="M10 26 32 12l22 14-22 8z" fill="#FF9442"/><path d="M10 30 32 38l22-8v8L32 46 10 38z" fill="#FCF16F"/><path d="M10 40 32 48l22-8v5a4 4 0 0 1-2 3l-20 7-20-7a4 4 0 0 1-2-3z" fill="#000"/></symbol>
+<symbol id="i-donut" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#FF9442"/><circle cx="32" cy="32" r="8" fill="#FFF4EA"/><path d="M12 28c4-8 12-13 20-13s16 5 20 13c-3 4-8 2-11 5s-8 2-11 0-8 1-11-2-5-2-7-3z" fill="#FCF16F"/><circle cx="24" cy="22" r="2" fill="#000"/><circle cx="41" cy="25" r="2" fill="#000"/></symbol>
+<symbol id="i-box" viewBox="0 0 64 64"><rect x="8" y="22" width="48" height="28" rx="8" fill="#FF9442"/><rect x="8" y="22" width="48" height="8" rx="4" fill="#000"/><rect x="16" y="34" width="13" height="10" rx="3" fill="#FCF16F"/><rect x="34" y="34" width="13" height="10" rx="3" fill="#FFF4EA"/><rect x="26" y="12" width="12" height="10" rx="5" fill="#FCF16F"/></symbol>
+<symbol id="i-meat" viewBox="0 0 64 64"><path d="M12 34c0-12 9-20 21-20s19 7 19 17c0 11-8 17-19 17-6 0-9 4-13 4s-8-3-8-8 3-6 3-10z" fill="#FF9442"/><path d="M22 32c0-6 5-10 11-10s10 4 10 9-4 9-10 9-11-3-11-8z" fill="#FCF16F"/><circle cx="33" cy="31" r="4" fill="#000"/></symbol>
+<symbol id="i-fruit" viewBox="0 0 64 64"><circle cx="24" cy="38" r="15" fill="#FF9442"/><circle cx="43" cy="34" r="12" fill="#FCF16F"/><path d="M24 23c0-6 4-10 9-11-1 6-4 9-9 11z" fill="#000"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 64 64"><path d="M12 20h34v20a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12z" fill="#FF9442"/><path d="M46 24h4a8 8 0 0 1 0 16h-4z" fill="none" stroke="#000" stroke-width="4"/><rect x="12" y="20" width="34" height="7" fill="#FCF16F"/><rect x="10" y="54" width="38" height="5" rx="2.5" fill="#000"/></symbol>
+<symbol id="i-tray" viewBox="0 0 64 64"><rect x="6" y="34" width="52" height="12" rx="6" fill="#000"/><path d="M14 34c0-10 8-17 18-17s18 7 18 17z" fill="#FF9442"/><circle cx="24" cy="27" r="3.5" fill="#FCF16F"/><circle cx="34" cy="24" r="3.5" fill="#FCF16F"/><circle cx="42" cy="28" r="3.5" fill="#FCF16F"/></symbol>
+<symbol id="i-heart" viewBox="0 0 64 64"><path d="M32 54S8 40 8 25a13 13 0 0 1 24-7 13 13 0 0 1 24 7c0 15-24 29-24 29z" fill="#FF9442"/><path d="M32 46s-15-9-15-19a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 10-15 19-15 19z" fill="#FCF16F"/></symbol>
+<symbol id="i-store" viewBox="0 0 64 64"><path d="M8 20 12 8h40l4 12z" fill="#FF9442"/><rect x="10" y="20" width="44" height="34" rx="5" fill="#FCF16F"/><rect x="18" y="30" width="14" height="24" rx="3" fill="#000"/><rect x="38" y="30" width="12" height="11" rx="3" fill="#FFF4EA"/></symbol>
+<symbol id="i-clock" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#FCF16F"/><circle cx="32" cy="32" r="24" fill="none" stroke="#000" stroke-width="4"/><path d="M32 18v15l10 6" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="i-give" viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="26" rx="8" fill="#FCF16F"/><rect x="8" y="26" width="48" height="8" rx="4" fill="#000"/><path d="M32 26c-6-10-18-8-18 0" fill="none" stroke="#FF9442" stroke-width="5"/><path d="M32 26c6-10 18-8 18 0" fill="none" stroke="#FF9442" stroke-width="5"/><circle cx="32" cy="42" r="6" fill="#FF9442"/></symbol>
+</defs></svg>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mk" aria-hidden="true">온</span>온기 <span style="font-size:.72em;opacity:.55">ON:GI</span></a>
+    <nav id="nav" aria-label="주요 메뉴">
+      <a href="#how">이용 방법</a><a href="#owner">사장님</a><a href="#give">기부처</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn btn-primary btn-sm" data-open-app="demo-index">데모 체험하기</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="band-o" id="hero">
+  <div class="wrap grid2" style="padding:clamp(48px,7vw,96px) var(--gut)">
+    <div class="stack">
+      <span class="eyebrow">오늘 안 팔리면, 내일은 쓰레기</span>
+      <h1>남은 온기가<br>이웃의 한 끼가<br>됩니다</h1>
+      <p class="lead">영업 종료 직전, 동네 가게의 남은 음식을 반값에. 픽업 시간을 30분 단위로 예약하고 가져가면 되고, 판매 수익의 10%는 현금으로 적립되어 지역 아동센터·시니어센터에 기부됩니다.</p>
+      <div class="btns">
+        <button class="btn btn-ink" data-open-app="c-list">내 주변 마감 음식 보기</button>
+        <a class="btn btn-out" href="#owner">사장님이신가요?</a>
+      </div>
+      <p class="note" style="color:#000;opacity:.62">지금 보시는 화면은 실제 결제가 일어나지 않는 데모입니다.</p>
+    </div>
+    <div class="card" style="border:0;box-shadow:var(--sh-hi);background:var(--tint-o);padding:26px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="card pad" style="grid-column:1/-1;display:flex;align-items:center;gap:16px">
+          <svg width="56" height="56" aria-hidden="true"><use href="#i-tray"/></svg>
+          <div>
+            <div style="font-weight:800">오늘의 마감 쟁반</div>
+            <div class="note">사진 1장 + 쟁반당 단가만 정하면 등록 끝</div>
+          </div>
+          <span class="badge" style="margin-left:auto">5,000원</span>
+        </div>
+        <div class="card pad" style="text-align:center"><svg width="44" height="44" style="margin:0 auto" aria-hidden="true"><use href="#i-clock"/></svg><div style="font-weight:800;margin-top:8px">30분 단위</div><div class="note">픽업 시간 예약</div></div>
+        <div class="card pad" style="text-align:center"><svg width="44" height="44" style="margin:0 auto" aria-hidden="true"><use href="#i-give"/></svg><div style="font-weight:800;margin-top:8px">10% 기부</div><div class="note">현금으로 전달</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap grid2">
+    <div class="stack">
+      <span class="eyebrow">우리가 푸는 문제</span>
+      <h2>음식은 남고,<br>식탁은 비어 있습니다.</h2>
+      <p class="lead">문 닫기 한 시간 전의 빵, 오늘까지인 떡. 사장님에겐 폐기가 비용이고, 누군가에겐 오늘 꼭 필요한 한 끼입니다. 그 사이의 작은 거리를 온기가 연결합니다.</p>
+      <ul class="ul" style="max-width:46ch">
+        <li>남는 양은 마감 직전에야 알 수 있어, 알릴 방법이 전화밖에 없습니다.</li>
+        <li>필요한 사람은 어디서 언제 싸게 파는지 알 방법이 없습니다.</li>
+        <li>배달로 옮기기엔 비용과 위생 위험이 커, 남은 음식이 그대로 버려집니다.</li>
+      </ul>
+    </div>
+    <div class="card pad" style="background:var(--tint-y);border-color:var(--accent-deep)">
+      <div class="row" style="gap:14px;align-items:flex-start">
+        <svg width="48" height="48" aria-hidden="true"><use href="#i-store"/></svg>
+        <div><h3>사장님</h3><p class="note" style="margin-top:6px">“오늘도 빵 여섯 개를 버렸어요. 누구라도 가져갔으면 좋겠는데, 알릴 방법이 없더라고요.”</p></div>
+      </div>
+      <hr class="hr" style="margin:20px 0">
+      <div class="row" style="gap:14px;align-items:flex-start">
+        <svg width="48" height="48" aria-hidden="true"><use href="#i-heart"/></svg>
+        <div><h3>이웃</h3><p class="note" style="margin-top:6px">“식비를 아끼려고 늦은 시간에 돌아다녀 봐도, 헛걸음일 때가 더 많았어요.”</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-ink" style="padding:clamp(56px,7vw,88px) 0">
+  <div class="wrap stats" style="text-align:center">
+    <div><div class="stat" style="color:var(--accent)">548만 톤</div><p class="muted" style="margin-top:10px">해마다 버려지는<br>국내 음식물 쓰레기<sup>*</sup></p></div>
+    <div><div class="stat" style="color:var(--brand)">5,000원</div><p class="muted" style="margin-top:10px">쟁반 한 바구니,<br>심플한 단가 등록</p></div>
+    <div><div class="stat" style="color:var(--accent)">30분</div><p class="muted" style="margin-top:10px">픽업 예약 단위<br>및 예약 마감 기준</p></div>
+    <div><div class="stat" style="color:var(--brand)">10%</div><p class="muted" style="margin-top:10px">판매 수익의<br>현금 기부 비율</p></div>
+  </div>
+  <div class="wrap"><p class="note" style="color:var(--dark-muted);margin-top:26px">* 공개 통계 인용 예정 — 출처 확정 전 잠정 수치입니다.</p></div>
+</section>
+
+<section class="band-to sect" id="how">
+  <div class="wrap">
+    <div style="max-width:44ch;margin-bottom:44px">
+      <span class="eyebrow">이용 방법</span>
+      <h2 style="margin-top:18px">복잡한 거<br>하나도 없어요</h2>
+      <p class="lead" style="margin-top:16px">등록 1분, 픽업 5분. 마감 직전의 음식이 버려지지 않는 마지막 1마일.</p>
+    </div>
+    <div class="steps">
+      <div class="card pad hov"><div class="num">01</div><h3 style="margin-top:8px">사진 1장으로 등록</h3><p class="note" style="margin-top:10px">사진을 올리고 쟁반당 단가와 <b>픽업 가능 시간</b>만 정하면 끝. 거래는 “대기” 상태로 시작합니다.</p></div>
+      <div class="card pad hov"><div class="num">02</div><h3 style="margin-top:8px">30분 단위로 예약</h3><p class="note" style="margin-top:10px">이웃이 픽업 가능 시간 안에서 <b>30분 단위</b>로 방문 시간을 고르고 결제하면 “예약”이 됩니다.</p></div>
+      <div class="card pad hov"><div class="num">03</div><h3 style="margin-top:8px">픽업번호 확인, 완료</h3><p class="note" style="margin-top:10px">예약한 시간에 들러 6자리 픽업번호를 보여주면 매장이 “완료”로 바꿉니다.</p></div>
+      <div class="card pad hov"><div class="num">04</div><h3 style="margin-top:8px">취소는 30분 규칙</h3><p class="note" style="margin-top:10px">픽업 마감 30분 전까지 취소하면 다시 “대기”로 풀려 다른 이웃이 가져갑니다. 그 이후는 “취소”로 폐기 처리됩니다.</p></div>
+    </div>
+    <div class="btns" style="margin-top:36px"><button class="btn btn-primary" data-open-app="a-status">거래 상태 전환 규칙 직접 돌려보기</button></div>
+  </div>
+</section>
+
+<section class="sect" id="today">
+  <div class="wrap">
+    <div class="vh" style="margin-bottom:26px">
+      <div style="max-width:40ch">
+        <span class="eyebrow">오늘의 마감 쟁반</span>
+        <h2 style="margin-top:16px">한 쟁반 단가로<br>심플하게.</h2>
+        <p class="lead" style="margin-top:14px">구성은 그날의 즐거운 랜덤. 아래는 지금 예약 가능한 “대기” 상태의 실제 데모 데이터입니다.</p>
+      </div>
+      <button class="btn btn-accent" data-open-app="c-list">전체 목록 보기</button>
+    </div>
+  </div>
+  <div class="wrap"><div class="rail" id="railToday"></div></div>
+</section>
+
+<section class="band-ty sect" id="owner">
+  <div class="wrap grid2 rev">
+    <div class="card pad" style="box-shadow:var(--sh-hi)">
+      <div class="row" style="justify-content:space-between"><span class="badge dark">사장님 화면</span><span class="badge">등록 40초</span></div>
+      <div style="margin-top:16px" class="card pad">
+        <div class="kv"><span>사진</span><b>1장 업로드</b></div>
+        <div class="kv"><span>품목 · 수량 · 무게</span><b>베이커리 쟁반 · 2개 · 800g</b></div>
+        <div class="kv"><span>제공 가격</span><b>5,000원 (정가 12,000원)</b></div>
+        <div class="kv"><span>픽업 가능 시간</span><b>18:30 ~ 21:30</b></div>
+        <div class="kv"><span>거래 상태</span><b>대기</b></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:16px" data-open-app="o-new">등록 화면 열어보기</button>
+    </div>
+    <div class="stack">
+      <span class="eyebrow">사장님</span>
+      <h2>버리던 걸로<br>수익이 됩니다</h2>
+      <ul class="ul">
+        <li>잔식 판매로 하루 매출을 한 번 더 만듭니다.</li>
+        <li>음식 사진을 올려 그대로 보여주고, 나머지는 템플릿이 채웁니다.</li>
+        <li><b>픽업 가능 시간을 영업시간과 따로</b> 정해, 마감 준비 중에도 감당할 수 있게 합니다.</li>
+        <li>안 팔린 건은 시스템이 알아서 폐기 처리해, 관리할 게 남지 않습니다.</li>
+      </ul>
+      <div class="btns"><button class="btn btn-ink" data-open-app="o-dash">첫 달 수수료 없이 시작</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band-ink sect" id="give">
+  <div class="wrap">
+    <div style="max-width:46ch">
+      <span class="eyebrow">기부처</span>
+      <h2 style="margin-top:18px">10%는 현금으로,<br>동네에 남습니다</h2>
+      <p class="lead muted" style="margin-top:16px">음식을 배달하면 비용과 위생 위험이 커집니다. 그래서 온기는 음식을 옮기는 대신, <b style="color:var(--accent)">판매 수익의 10%를 현금으로 적립해</b> 매월 초 지역 기부처에 전달하고 그 내역을 전부 공개합니다.</p>
+    </div>
+    <div class="stats" style="margin-top:48px;text-align:left" id="impactStats"></div>
+    <h3 style="margin:44px 0 18px;color:var(--dark-fg)">최근 전달한 곳</h3>
+    <div class="donors" id="donorList"></div>
+    <p class="note" style="color:var(--dark-muted);margin-top:22px">※ 위 수치는 이 데모에 적재된 데이터에서 실시간으로 계산됩니다. 실제 운영 성과가 아닙니다.</p>
+    <div class="btns" style="margin-top:26px"><button class="btn btn-accent" data-open-app="c-donations">기부처 전체 목록 보기</button></div>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="wrap" style="max-width:900px;text-align:center">
+    <svg width="56" height="56" style="margin:0 auto 22px" aria-hidden="true"><use href="#i-heart"/></svg>
+    <p class="d" style="font-size:clamp(1.3rem,3.4vw,2.1rem);line-height:1.45">“퇴근길에 3,000원짜리 빵 쟁반을 받아왔어요.<br>식비도 줄었지만, 버려질 뻔한 걸 제가 먹었다는 게 더 좋더라고요.”</p>
+    <p class="note" style="margin-top:20px">— 성북구, 68세 이용자 김○○님 · 인터뷰 각색</p>
+  </div>
+</section>
+
+<section class="band-to sect" id="faq">
+  <div class="wrap" style="max-width:840px">
+    <span class="eyebrow">자주 묻는 질문</span>
+    <h2 style="margin:18px 0 30px">궁금한 걸<br>먼저 풀어드려요</h2>
+    <details class="acc" open><summary>왜 30분 단위로만 예약하나요?</summary><div class="ans">매장이 마감 준비를 하면서 픽업을 처리해야 하기 때문입니다. 사장님이 영업시간과 별도로 정한 “픽업 가능 시간” 안에서, 소비자는 30분 단위로 방문 시간을 고릅니다. 픽업 종료 30분 전에 예약이 마감됩니다.</div></details>
+    <details class="acc"><summary>예약을 취소하면 어떻게 되나요?</summary><div class="ans">픽업 마감 30분 전까지 취소하면 거래가 다시 “대기” 상태로 풀려 다른 이웃이 예약할 수 있습니다. 그 시각을 지나면 재판매가 어려우므로 “취소”(폐기)로 자동 처리되고, 결제 금액은 환불됩니다.</div></details>
+    <details class="acc"><summary>위생은 괜찮은가요?</summary><div class="ans">모든 상품은 당일 생산분만 등록됩니다. 소비기한과 보관 방법을 등록 단계에서 필수로 표기하며, 소비기한이 픽업 종료 시각보다 이른 상품은 시스템이 등록 자체를 막습니다.</div></details>
+    <details class="acc"><summary>사장님 수수료는 얼마인가요?</summary><div class="ans">첫 달은 0원입니다. 이후 판매 수수료는 5%이며 정산은 매주 화요일에 전주 월~일 판매분을 기준으로 이루어집니다.</div></details>
+    <details class="acc"><summary>기부는 어떻게 이루어지나요?</summary><div class="ans">판매 수익의 10%를 현금으로 적립해 매월 초 지역 기부처에 전달합니다. 기부처·금액·사용처·증빙번호를 기부처 리스트 화면에 전부 공개하며, 아동 등 수혜자의 개인정보는 어떤 형태로도 수집하거나 표시하지 않습니다.</div></details>
+  </div>
+</section>
+
+<section class="band-o sect" id="cta">
+  <div class="wrap" style="max-width:760px;text-align:center">
+    <h2>오늘 마감,<br>같이 비워요</h2>
+    <p class="lead" style="margin:18px auto 26px">출시 알림을 신청하면 오픈 첫 주 15% 할인 쿠폰을 드려요.</p>
+    <form class="row" id="notifyForm" style="justify-content:center;gap:10px" novalidate>
+      <label class="sr" for="notifyInput">휴대폰 번호 또는 이메일</label>
+      <input class="field" id="notifyInput" style="max-width:320px;background:#fff;border-color:#000" placeholder="010-0000-0000" autocomplete="off">
+      <button class="btn btn-ink" type="submit">알림 신청</button>
+    </form>
+    <p class="note" style="color:#000;opacity:.62;margin-top:14px">데모 화면입니다. 입력값은 저장되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+    <div class="btns" style="justify-content:center;margin-top:26px"><button class="btn btn-out" data-open-app="demo-index">기능 전체 데모 열기</button></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <div class="logo" style="color:#fff"><span class="mk" aria-hidden="true">온</span>온기 <span style="font-size:.72em;opacity:.55">ON:GI</span></div>
+      <p class="muted" style="margin-top:14px;max-width:34ch;font-size:15px">버려지는 음식과 비어 있는 식탁 사이, 마지막 1마일을 잇습니다.</p>
+    </div>
+    <div><div class="fh">서비스</div><a href="#how">이용 방법</a><a href="#owner">사장님 입점</a><a href="#give">기부처 리스트</a></div>
+    <div><div class="fh">데모</div><a href="#" data-open-app="demo-index">전체 기능 체험</a><a href="#" data-open-app="a-status">거래 상태 전환 엔진</a><a href="#" data-open-app="a-sheet">구글 시트 거래 원장</a></div>
+    <div><div class="fh">문의</div><a href="#" data-open-app="c-support">고객센터</a><p class="muted" style="margin-top:10px;font-size:14px">평일 10:00–18:00</p></div>
+  </div>
+  <div class="wrap" style="margin-top:40px"><p class="note" style="color:var(--dark-muted)">© 2026 온기 ON:GI · 데모 빌드 — 표시된 모든 데이터는 합성 데이터입니다.</p></div>
+</footer>
+
+<div id="app" role="region" aria-label="온기 데모 앱">
+  <div id="appbar">
+    <div class="wrap">
+      <strong style="font-family:var(--ff-d);font-size:1.1rem">온기 데모</strong>
+      <span id="demoflag">DEMO · 합성 데이터</span>
+      <div class="rolebar" id="rolebar" role="group" aria-label="역할 전환"></div>
+      <div id="clockbar" role="group" aria-label="데모 시계"></div>
+      <div class="row" style="margin-left:auto;gap:8px">
+        <button class="btn btn-sm btn-out" id="btnReset" title="데모 데이터와 시계를 처음 상태로 되돌립니다">데이터 초기화</button>
+        <button class="btn btn-sm btn-accent" id="btnClose">홈으로</button>
+      </div>
+    </div>
+  </div>
+  <div id="navbar"><div class="wrap" id="navchips"></div></div>
+  <div class="wrap"><div id="views"></div></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* =====================================================================
+   ONGI — data layer
+   거래 1건 = 상품 1건 = 구글 시트 1행.
+   거래 상태: 대기 → 예약 → 완료 / 취소  (자동 전환 엔진은 아래 AUTO 참조)
+   DEMO_MODE 는 단일 스위치: adapter + demo auth + marker + reset.
+   ===================================================================== */
+const DEMO_MODE = true;
+
+/* 구글 시트 연동 대상 (거래 원장) */
+const SHEET = {
+  id:'1fqyAiyTqvXsU3_uvUgWXR2avEgsVOTjZ2LGwnaBaXKY',
+  url:'https://docs.google.com/spreadsheets/d/1fqyAiyTqvXsU3_uvUgWXR2avEgsVOTjZ2LGwnaBaXKY/edit',
+  headers:['건수','업체명','주소','품목','픽업 가능 시간','수량','무게','원래 가격','제공 가격','거래 상태','픽업 예약 시간'],
+  /* Apps Script Web App (sohee@sangsangwoori.com 소유, 버전 2). 아티팩트 환경에서는 CSP 로 차단되고
+     자체 도메인(ongifood.kr)에서만 실제 전송된다. */
+  endpoint:'https://script.google.com/macros/s/AKfycbzP-302xH7W-WhyQQWS1cPempsw2lgXs0KiPhnTT0djgba-C4NdoROtGMX93mwVB35N/exec',
+  autoSend:true,   /* 관리자 화면에서 끌 수 있다 */
+  lastResult:''
+};
+
+/* 거래 상태 (시트에 그대로 기록되는 한글 값) */
+const DEAL={WAIT:'대기', RSV:'예약', DONE:'완료', CANCEL:'취소'};
+const RESERVE_CUTOFF_MIN = 30;   /* 픽업 마감 30분 전 = 예약/재판매 마감 */
+const SLOT_MIN = 30;             /* 픽업 예약 30분 단위 */
+
+/* ---------------- fixtures (committed seed, deterministic) ---------------- */
+const FIXTURES = {
+  users:[
+    {id:'u_01',name:'김하늘',role:'consumer',dong:'성동구 성수동2가',phone_masked:'****-4820',joined:'2026-06-14',marketing:true},
+    {id:'u_02',name:'박정숙',role:'consumer',dong:'성동구 송정동',phone_masked:'****-1173',joined:'2026-07-02',marketing:false},
+    {id:'u_03',name:'이서준',role:'consumer',dong:'성동구 행당동',phone_masked:'****-9065',joined:'2026-08-01',marketing:true}
+  ],
+  stores:[
+    {id:'st_01',name:'성수제빵소',category:'베이커리',address:'서울시 성동구 연무장길 45 1층',dong:'성동구 성수동1가',phone:'02-461-****',rating:4.8,review_count:41,approved:true,commission:5,open_at:'08:00',close_at:'21:30',pickup_start:'18:30',pickup_end:'21:30',paused:false,icon:'i-bread'},
+    {id:'st_02',name:'할머니손떡집',category:'기타',address:'서울시 성동구 송정길 12',dong:'성동구 송정동',phone:'02-462-****',rating:4.6,review_count:23,approved:true,commission:5,open_at:'07:00',close_at:'19:30',pickup_start:'17:00',pickup_end:'19:30',paused:false,icon:'i-rice'},
+    {id:'st_03',name:'샌드위치랩 성수점',category:'카페·음료',address:'서울시 성동구 아차산로 87 2층',dong:'성동구 성수동2가',phone:'02-463-****',rating:4.7,review_count:35,approved:true,commission:5,open_at:'09:00',close_at:'22:00',pickup_start:'19:30',pickup_end:'22:00',paused:false,icon:'i-sand'},
+    {id:'st_04',name:'도넛하우스 왕십리',category:'베이커리',address:'서울시 성동구 왕십리로 315 1층',dong:'성동구 하왕십리동',phone:'02-291-****',rating:4.4,review_count:17,approved:true,commission:5,open_at:'10:00',close_at:'22:00',pickup_start:'20:00',pickup_end:'22:00',paused:false,icon:'i-donut'},
+    {id:'st_05',name:'엄마손반찬 행당점',category:'도시락·반찬',address:'서울시 성동구 행당로 76 1층',dong:'성동구 행당동',phone:'02-2295-****',rating:4.9,review_count:58,approved:true,commission:5,open_at:'09:30',close_at:'20:30',pickup_start:'18:00',pickup_end:'20:30',paused:false,icon:'i-box'},
+    {id:'st_06',name:'성수정육점',category:'정육·수산',address:'서울시 성동구 성수이로 118',dong:'성동구 성수동2가',phone:'02-464-****',rating:4.5,review_count:12,approved:true,commission:5,open_at:'09:00',close_at:'21:00',pickup_start:'19:00',pickup_end:'21:00',paused:false,icon:'i-meat'},
+    {id:'st_07',name:'새벽청과 송정점',category:'신선식품',address:'서울시 성동구 송정동 72-4',dong:'성동구 송정동',phone:'02-465-****',rating:4.3,review_count:9,approved:true,commission:5,open_at:'08:00',close_at:'21:00',pickup_start:'18:30',pickup_end:'21:00',paused:false,icon:'i-fruit'},
+    {id:'st_08',name:'커피창고 서울숲',category:'카페·음료',address:'서울시 성동구 서울숲길 30 1층',dong:'성동구 성수동1가',phone:'02-467-****',rating:4.8,review_count:64,approved:true,commission:5,open_at:'08:00',close_at:'22:00',pickup_start:'20:00',pickup_end:'22:00',paused:false,icon:'i-coffee'},
+    {id:'st_09',name:'동네국수 성수',category:'기타',address:'서울시 성동구 성수일로 55',dong:'성동구 성수동2가',phone:'02-468-****',rating:0,review_count:0,approved:false,commission:5,open_at:'11:00',close_at:'20:00',pickup_start:'18:00',pickup_end:'20:00',paused:false,icon:'i-store'}
+  ],
+  /* items = 거래(deal). 1행 = 시트 1행 */
+  items:[
+    {id:'itm_01',store_id:'st_01',title:'베이커리 쟁반',components:'식빵 1 + 크루아상 2 + 소보로빵 2 (구성은 당일 랜덤)',category:'베이커리',qty:2,weight_g:800,price_orig:12000,price_sale:5000,pickup_start:'18:30',pickup_end:'21:30',expiry_at:'2026-08-23 06:00',storage:'실온',allergens:['밀','우유','달걀'],cooked_hours:4,distance_m:320,icon:'i-bread',photo:'',deal_status:'대기',reserved_slot:'',listed_at:'2026-08-22 18:05'},
+    {id:'itm_02',store_id:'st_01',title:'크루아상 5개 세트',components:'플레인 크루아상 3 + 초코 크루아상 2',category:'베이커리',qty:1,weight_g:450,price_orig:10000,price_sale:4500,pickup_start:'18:30',pickup_end:'21:30',expiry_at:'2026-08-23 09:00',storage:'실온',allergens:['밀','우유','달걀'],cooked_hours:6,distance_m:320,icon:'i-bread',photo:'',deal_status:'예약',reserved_slot:'20:00',listed_at:'2026-08-22 18:06'},
+    {id:'itm_03',store_id:'st_02',title:'당일 떡 모둠 바구니',components:'백설기 2 + 콩인절미 4 + 꿀떡 6',category:'기타',qty:3,weight_g:1200,price_orig:9000,price_sale:4000,pickup_start:'17:00',pickup_end:'19:30',expiry_at:'2026-08-23 12:00',storage:'실온',allergens:['견과류','대두'],cooked_hours:8,distance_m:780,icon:'i-rice',photo:'',deal_status:'대기',reserved_slot:'',listed_at:'2026-08-22 16:40'},
+    {id:'itm_04',store_id:'st_02',title:'인절미 한 상자',components:'콩고물 인절미 12개',category:'기타',qty:1,weight_g:600,price_orig:8000,price_sale:3500,pickup_start:'17:00',pickup_end:'19:30',expiry_at:'2026-08-23 12:00',storage:'실온',allergens:['대두'],cooked_hours:9,distance_m:780,icon:'i-rice',photo:'',deal_status:'완료',reserved_slot:'18:00',listed_at:'2026-08-22 16:41'},
+    {id:'itm_05',store_id:'st_03',title:'샌드위치 마감 박스',components:'에그마요 1 + 햄치즈 1 + 치킨텐더 1',category:'카페·음료',qty:2,weight_g:700,price_orig:13000,price_sale:6000,pickup_start:'19:30',pickup_end:'22:00',expiry_at:'2026-08-23 08:00',storage:'냉장',allergens:['밀','우유','달걀','대두'],cooked_hours:5,distance_m:540,icon:'i-sand',photo:'',deal_status:'대기',reserved_slot:'',listed_at:'2026-08-22 19:10'},
+    {id:'itm_06',store_id:'st_03',title:'샐러드 2팩 세트',components:'닭가슴살 샐러드 1 + 리코타 샐러드 1',category:'카페·음료',qty:3,weight_g:520,price_orig:11000,price_sale:5500,pickup_start:'19:30',pickup_end:'22:00',expiry_at:'2026-08-23 07:00',storage:'냉장',allergens:['우유'],cooked_hours:6,distance_m:540,icon:'i-sand',photo:'',deal_status:'대기',reserved_slot:'',listed_at:'2026-08-22 19:12'},
+    {id:'itm_07',store_id:'st_04',title:'도넛 6구',components:'글레이즈 2 + 초코 2 + 시즌 도넛 2',category:'베이커리',qty:2,weight_g:540,price_orig:14000,price_sale:7000,pickup_start:'20:00',pickup_end:'22:00',expiry_at:'2026-08-23 10:00',storage:'실온',allergens:['밀','우유','달걀','대두'],cooked_hours:7,distance_m:1250,icon:'i-donut',photo:'',deal_status:'대기',reserved_slot:'',listed_at:'2026-08-22 19:40'},
+    {id:'itm_08',store_id:'st_05',title:'반찬 4종 세트',components:'멸치볶음 · 시금치나물 · 진미채 · 알감자조림',category:'도시락·반찬',qty:4,weight_g:1000,price_orig:16000,price_sale:7500,pickup_start:'18:00',pickup_end:'20:30',expiry_at:'2026-08-24 20:00',storage:'냉장',allergens:['대두','밀'],cooked_hours:3,distance_m:1620,icon:'i-box',photo:'',deal_status:'예약',reserved_slot:'19:30',listed_at:'2026-08-22 17:50'},
+    {id:'itm_09',store_id:'st_05',title:'오늘의 도시락',components:'제육볶음 도시락 (밥 · 반찬 3종 포함)',category:'도시락·반찬',qty:5,weight_g:650,price_orig:8500,price_sale:4000,pickup_start:'18:00',pickup_end:'20:30',expiry_at:'2026-08-23 06:00',storage:'냉장',allergens:['대두','밀','돼지고기'],cooked_hours:2,distance_m:1620,icon:'i-box',photo:'',deal_status:'대기',reserved_slot:'',listed_at:'2026-08-22 17:52'},
+    {id:'itm_10',store_id:'st_06',title:'국내산 삼겹살 500g',components:'냉장 삼겹살 500g 진공 포장',category:'정육·수산',qty:2,weight_g:500,price_orig:18000,price_sale:9000,pickup_start:'19:00',pickup_end:'21:00',expiry_at:'2026-08-24 22:00',storage:'냉장',allergens:['돼지고기'],cooked_hours:0,distance_m:900,icon:'i-meat',photo:'',deal_status:'대기',reserved_slot:'',listed_at:'2026-08-22 18:55'},
+    {id:'itm_11',store_id:'st_06',title:'손질 갈치 2마리',components:'손질 완료 갈치 2마리',category:'정육·수산',qty:1,weight_g:700,price_orig:20000,price_sale:9500,pickup_start:'19:00',pickup_end:'21:00',expiry_at:'2026-08-23 22:00',storage:'냉장',allergens:['해당 없음'],cooked_hours:0,distance_m:900,icon:'i-meat',photo:'',deal_status:'취소',reserved_slot:'',listed_at:'2026-08-22 18:56'},
+    {id:'itm_12',store_id:'st_07',title:'제철 과일 모둠',components:'복숭아 2 + 자두 4 + 방울토마토 1팩',category:'신선식품',qty:3,weight_g:1500,price_orig:15000,price_sale:6500,pickup_start:'18:30',pickup_end:'21:00',expiry_at:'2026-08-24 12:00',storage:'실온',allergens:['복숭아'],cooked_hours:0,distance_m:2100,icon:'i-fruit',photo:'',deal_status:'대기',reserved_slot:'',listed_at:'2026-08-22 18:20'},
+    {id:'itm_13',store_id:'st_07',title:'샐러드 채소 꾸러미',components:'로메인 · 어린잎 · 파프리카 2 · 오이 2',category:'신선식품',qty:2,weight_g:900,price_orig:9000,price_sale:3500,pickup_start:'18:30',pickup_end:'21:00',expiry_at:'2026-08-24 09:00',storage:'냉장',allergens:['해당 없음'],cooked_hours:0,distance_m:2100,icon:'i-fruit',photo:'',deal_status:'대기',reserved_slot:'',listed_at:'2026-08-22 18:22'},
+    {id:'itm_14',store_id:'st_08',title:'원두 드립백 10개',components:'에티오피아 예가체프 드립백 10개입',category:'카페·음료',qty:4,weight_g:300,price_orig:12000,price_sale:6000,pickup_start:'20:00',pickup_end:'22:00',expiry_at:'2026-11-30 23:00',storage:'실온',allergens:['해당 없음'],cooked_hours:0,distance_m:460,icon:'i-coffee',photo:'',deal_status:'대기',reserved_slot:'',listed_at:'2026-08-22 19:30'},
+    {id:'itm_15',store_id:'st_08',title:'서울숲 마감 디저트 대형 쟁반',components:'서울숲점에서 그날 남은 디저트를 한 쟁반에 모두 담아 드리는 대형 구성입니다. 기본적으로 당일 생산한 파운드케이크 한 조각, 바스크 치즈케이크 한 조각, 마들렌 두 개, 휘낭시에 두 개가 들어가며, 남은 재고 상황에 따라 스콘·브라우니·타르트가 추가로 담길 수 있습니다. 구성 품목은 매일 달라지지만 총 중량은 최소 900g 이상을 보장하며, 어떤 조합이 담기더라도 정가 기준 24,000원 이상의 구성만 넣습니다. 냉장 보관 품목과 실온 보관 품목이 함께 담기므로 수령 후에는 냉장 보관을 권장드리고, 견과류와 밀·우유·달걀이 모두 포함되어 있으니 알레르기가 있으신 분은 주문 전에 반드시 확인해 주세요.',category:'카페·음료',qty:1,weight_g:950,price_orig:24000,price_sale:11900,pickup_start:'20:00',pickup_end:'22:00',expiry_at:'2026-08-23 20:00',storage:'냉장',allergens:['밀','우유','달걀','견과류'],cooked_hours:6,distance_m:460,icon:'i-coffee',photo:'',deal_status:'대기',reserved_slot:'',listed_at:'2026-08-22 19:35'},
+    {id:'itm_16',store_id:'st_01',title:'모닝 식빵 2봉',components:'우유식빵 1봉 + 통밀식빵 1봉',category:'베이커리',qty:2,weight_g:900,price_orig:11000,price_sale:5000,pickup_start:'18:30',pickup_end:'21:30',expiry_at:'2026-08-24 06:00',storage:'실온',allergens:['밀','우유'],cooked_hours:10,distance_m:320,icon:'i-bread',photo:'',deal_status:'완료',reserved_slot:'18:30',listed_at:'2026-08-22 17:30'},
+    {id:'itm_bad_001',store_id:'st_99',title:'',components:'',category:'분식',qty:'세 개',weight_g:'가벼움',price_orig:'무료',price_sale:null,pickup_start:'25:00',pickup_end:'',expiry_at:'',storage:'상온',allergens:'밀',cooked_hours:-3,distance_m:'가까움',icon:'i-store',photo:'',deal_status:'OPEN',reserved_slot:'',listed_at:''}
+  ],
+  /* 예약(소비자 관점) — 거래 상태의 '예약/완료/취소' 와 짝을 이룸 */
+  reservations:[
+    {id:'rsv_01',item_id:'itm_02',store_id:'st_01',user_id:'u_01',amount:4500,slot:'20:00',pickup_code:'481502',status:'예약',created_at:'2026-08-22 18:41',cancel_reason:''},
+    {id:'rsv_02',item_id:'itm_08',store_id:'st_05',user_id:'u_01',amount:7500,slot:'19:30',pickup_code:'730914',status:'예약',created_at:'2026-08-22 18:12',cancel_reason:''},
+    {id:'rsv_03',item_id:'itm_04',store_id:'st_02',user_id:'u_01',amount:3500,slot:'18:00',pickup_code:'118374',status:'완료',created_at:'2026-08-22 17:20',cancel_reason:''},
+    {id:'rsv_04',item_id:'itm_11',store_id:'st_06',user_id:'u_03',amount:9500,slot:'19:00',pickup_code:'640117',status:'취소',created_at:'2026-08-22 18:58',cancel_reason:'픽업 시간 초과 · 자동 폐기'},
+    {id:'rsv_05',item_id:'itm_16',store_id:'st_01',user_id:'u_02',amount:5000,slot:'18:30',pickup_code:'905231',status:'완료',created_at:'2026-08-22 17:44',cancel_reason:''}
+  ],
+  /* 거래 상태 전이 이력 (append-only) */
+  deal_events:[
+    ['de_01','itm_01','','대기','owner','2026-08-22 18:05','상품 등록'],
+    ['de_02','itm_02','','대기','owner','2026-08-22 18:06','상품 등록'],
+    ['de_03','itm_02','대기','예약','consumer','2026-08-22 18:41','픽업 20:00 예약'],
+    ['de_04','itm_03','','대기','owner','2026-08-22 16:40','상품 등록'],
+    ['de_05','itm_04','','대기','owner','2026-08-22 16:41','상품 등록'],
+    ['de_06','itm_04','대기','예약','consumer','2026-08-22 17:20','픽업 18:00 예약'],
+    ['de_07','itm_04','예약','완료','owner','2026-08-22 18:04','픽업번호 확인 · 수령 완료'],
+    ['de_08','itm_08','','대기','owner','2026-08-22 17:50','상품 등록'],
+    ['de_09','itm_08','대기','예약','consumer','2026-08-22 18:12','픽업 19:30 예약'],
+    ['de_10','itm_11','','대기','owner','2026-08-22 18:56','상품 등록'],
+    ['de_11','itm_11','대기','예약','consumer','2026-08-22 18:58','픽업 19:00 예약'],
+    ['de_12','itm_11','예약','취소','system','2026-08-22 19:00','예약 취소 시점이 마감 30분 전을 지나 자동 폐기'],
+    ['de_13','itm_05','','대기','owner','2026-08-22 19:10','상품 등록'],
+    ['de_14','itm_09','','대기','owner','2026-08-22 17:52','상품 등록'],
+    ['de_15','itm_15','','대기','owner','2026-08-22 19:35','상품 등록'],
+    ['de_16','itm_16','','대기','owner','2026-08-22 17:30','상품 등록'],
+    ['de_17','itm_16','대기','예약','consumer','2026-08-22 17:44','픽업 18:30 예약'],
+    ['de_18','itm_16','예약','완료','owner','2026-08-22 18:35','픽업번호 확인 · 수령 완료']
+  ],
+  /* 기부 집행 내역 — 판매 수익의 10% 를 현금으로 기부. 소비자에게는 전시용 목록으로 노출 */
+  donations:[
+    {id:'dn_01',org:'성수지역아동센터',region:'성동구 성수동1가',purpose:'아동 급식비 지원',amount:180000,paid_at:'2026-08-05',period:'2026년 7월분',receipt_no:'ONGI-2607-01'},
+    {id:'dn_02',org:'행당햇살지역아동센터',region:'성동구 행당동',purpose:'방과후 간식 지원',amount:120000,paid_at:'2026-08-05',period:'2026년 7월분',receipt_no:'ONGI-2607-02'},
+    {id:'dn_03',org:'왕십리시니어돌봄센터',region:'성동구 하왕십리동',purpose:'어르신 도시락 지원',amount:150000,paid_at:'2026-07-06',period:'2026년 6월분',receipt_no:'ONGI-2606-01'},
+    {id:'dn_04',org:'성동푸드뱅크',region:'성동구 마장동',purpose:'식료품 꾸러미 지원',amount:95000,paid_at:'2026-07-06',period:'2026년 6월분',receipt_no:'ONGI-2606-02'},
+    {id:'dn_05',org:'송정동 경로당 급식모임',region:'성동구 송정동',purpose:'주 1회 공동 식사',amount:60000,paid_at:'2026-06-08',period:'2026년 5월분',receipt_no:'ONGI-2605-01'}
+  ],
+  reviews:[
+    {id:'rv_01',reservation_id:'rsv_03',store_id:'st_02',user_id:'u_01',rating:5,text:'18시에 갔더니 떡이 그대로 있었어요. 3,500원에 이 구성이면 다음에도 삽니다.',photo:false,reply:'감사합니다! 내일도 같은 시간에 올려둘게요.'},
+    {id:'rv_02',reservation_id:'rsv_03',store_id:'st_01',user_id:'u_02',rating:4,text:'빵 종류가 랜덤이라 뭐가 올지 몰랐는데 소보로가 두 개나 들어 있어서 좋았습니다.',photo:true,reply:''},
+    {id:'rv_03',reservation_id:'rsv_02',store_id:'st_03',user_id:'u_02',rating:5,text:'샌드위치가 마감 시간에도 눅눅하지 않았어요.',photo:false,reply:''},
+    {id:'rv_04',reservation_id:'rsv_04',store_id:'st_04',user_id:'u_03',rating:3,text:'도넛은 맛있었지만 픽업 시간이 너무 촉박했습니다.',photo:false,reply:'다음부터 픽업 가능 시간을 30분 늘리겠습니다.'},
+    {id:'rv_05',reservation_id:'rsv_03',store_id:'st_01',user_id:'u_03',rating:5,text:'처음에는 마감 할인이라고 해서 상태가 안 좋을 줄 알았는데, 받아 보니 그날 아침에 구운 식빵이 그대로 들어 있었습니다. 저는 혼자 살아서 빵을 한 봉지 사면 늘 절반은 버리게 되는데, 이렇게 소분해서 담아 주시니 버리는 것 없이 다 먹을 수 있어서 좋았습니다. 무엇보다 이 예약의 10%가 근처 아동센터 기부금으로 간다는 안내를 결제 화면에서 보고, 단순히 싸게 샀다는 기분이 아니라 뭔가를 함께 했다는 기분이 들었습니다. 다음 주에도 같은 시간에 들르려고 알림을 신청해 두었습니다.',photo:true,reply:''}
+  ],
+  notices:[{id:'nt_01',title:'성수 1호점 파일럿 시작 안내',body:'8월 24일부터 성동구 성수동 일대에서 파일럿 운영을 시작합니다. 파일럿 기간에는 수수료가 없으며, 판매 수익의 10%는 매월 초 현금으로 지역 기부처에 전달됩니다.',posted_at:'2026-08-22'}],
+  coupons:[],
+  inquiries:[{id:'iq_01',type:'수령',text:'픽업 예약 시간을 지나서 도착했는데 받을 수 있나요?',contact_masked:'****-4820',status:'처리 완료',created_at:'2026-08-21 21:10'}]
+};
+
+const SEED_MANIFEST={malformed:['itm_bad_001'],empty_collections:['coupons'],single_item_collections:['notices'],max_length_records:['itm_15','rv_05']};
+
+/* ---------------- schema modules ---------------- */
+const S=(t,o={})=>Object.assign({t},o);
+const CATS=['베이커리','도시락·반찬','카페·음료','신선식품','정육·수산','기타'];
+const SCHEMAS={
+  users:{fields:{id:S('id'),name:S('str',{req:1,max:20}),role:S('enum',{req:1,values:['consumer','owner','admin']}),dong:S('str',{req:1}),phone_masked:S('str',{req:1}),joined:S('str',{req:1}),marketing:S('bool',{req:1})}},
+  stores:{fields:{id:S('id'),name:S('str',{req:1,max:40}),category:S('enum',{req:1,values:CATS}),address:S('str',{req:1,max:80}),dong:S('str',{req:1}),phone:S('str',{req:1}),rating:S('num',{req:1,min:0,max:5}),review_count:S('int',{req:1,min:0}),approved:S('bool',{req:1}),commission:S('num',{req:1,min:0,max:30}),open_at:S('time',{req:1}),close_at:S('time',{req:1}),pickup_start:S('time',{req:1}),pickup_end:S('time',{req:1}),paused:S('bool',{req:1}),icon:S('str',{req:1})}},
+  items:{fields:{id:S('id'),store_id:S('ref',{req:1,ref:'stores'}),title:S('str',{req:1,max:60}),components:S('str',{req:1,max:900}),category:S('enum',{req:1,values:CATS}),qty:S('int',{req:1,min:1,max:99}),weight_g:S('int',{req:1,min:1,max:100000}),price_orig:S('int',{req:1,min:0,max:1000000}),price_sale:S('int',{req:1,min:0,max:1000000}),pickup_start:S('time',{req:1}),pickup_end:S('time',{req:1}),expiry_at:S('str',{req:1}),storage:S('enum',{req:1,values:['실온','냉장','냉동']}),allergens:S('arr',{req:1}),cooked_hours:S('num',{req:1,min:0,max:48}),distance_m:S('int',{req:1,min:0,max:50000}),icon:S('str',{req:1}),photo:S('str',{max:400000}),deal_status:S('enum',{req:1,values:['대기','예약','완료','취소']}),reserved_slot:S('str',{max:5}),listed_at:S('str',{req:1})}},
+  reservations:{fields:{id:S('id'),item_id:S('ref',{req:1,ref:'items'}),store_id:S('ref',{req:1,ref:'stores'}),user_id:S('ref',{req:1,ref:'users'}),amount:S('int',{req:1,min:0,max:1000000}),slot:S('time',{req:1}),pickup_code:S('str',{req:1,max:6}),status:S('enum',{req:1,values:['예약','완료','취소']}),created_at:S('str',{req:1}),cancel_reason:S('str',{max:120})}},
+  deal_events:{fields:{id:S('id'),item_id:S('ref',{req:1,ref:'items'}),from_status:S('str',{max:10}),to_status:S('enum',{req:1,values:['대기','예약','완료','취소']}),actor:S('enum',{req:1,values:['consumer','owner','admin','system']}),ts:S('str',{req:1}),reason:S('str',{req:1,max:120})}},
+  donations:{fields:{id:S('id'),org:S('str',{req:1,max:40}),region:S('str',{req:1,max:40}),purpose:S('str',{req:1,max:60}),amount:S('int',{req:1,min:0,max:100000000}),paid_at:S('str',{req:1}),period:S('str',{req:1,max:30}),receipt_no:S('str',{req:1,max:30})}},
+  reviews:{fields:{id:S('id'),reservation_id:S('ref',{req:1,ref:'reservations'}),store_id:S('ref',{req:1,ref:'stores'}),user_id:S('ref',{req:1,ref:'users'}),rating:S('int',{req:1,min:1,max:5}),text:S('str',{req:1,max:1000}),photo:S('bool',{req:1}),reply:S('str',{max:300})}},
+  notices:{fields:{id:S('id'),title:S('str',{req:1,max:60}),body:S('str',{req:1,max:600}),posted_at:S('str',{req:1})}},
+  coupons:{fields:{id:S('id'),name:S('str',{req:1,max:40}),discount:S('int',{req:1,min:0,max:100}),min_amount:S('int',{req:1,min:0})}},
+  inquiries:{fields:{id:S('id'),type:S('enum',{req:1,values:['주문','수령','환불','기부','계정']}),text:S('str',{req:1,max:500}),contact_masked:S('str',{req:1}),status:S('enum',{req:1,values:['접수','처리 완료']}),created_at:S('str',{req:1})}}
+};
+const META=['created_at_meta','updated_at','rev','deleted_at'];
+
+/* ---------------- 데모 시계 (자동 전환 시연용) ---------------- */
+const CLOCK={ day:'2026-08-22', base:19*60, offset:0,
+  min(){ return this.base+this.offset; },
+  hhmm(){ const m=((this.min()%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); },
+  stamp(){ return this.day+' '+this.hhmm(); },
+  advance(n){ this.offset+=n; }, reset(){ this.offset=0; } };
+function toMin(t){ if(typeof t!=='string'||!/^\d{2}:\d{2}$/.test(t)) return NaN; const[a,b]=t.split(':').map(Number); return a*60+b; }
+function fromMin(m){ return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
+
+/* ---------------- validation / coercion ---------------- */
+function coerce(type,v,f){
+  if(v===undefined||v===null) return {ok:!f.req,v:v===undefined?null:v,why:f.req?'필수값 누락':''};
+  switch(type){
+    case 'id': case 'str': case 'ref': {
+      if(typeof v!=='string') return {ok:false,v,why:'문자열이 아님'};
+      if(f.req&&v.trim()==='') return {ok:false,v,why:'빈 문자열'};
+      if(f.max&&v.length>f.max) return {ok:false,v,why:'최대 길이 초과 ('+v.length+'>'+f.max+')'};
+      return {ok:true,v};
+    }
+    case 'time': { if(typeof v!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) return {ok:false,v,why:'HH:MM 형식 아님'}; return {ok:true,v}; }
+    case 'int': case 'num': {
+      if(typeof v==='string'&&v.trim()!==''&&!isNaN(Number(v))) v=Number(v);
+      if(typeof v!=='number'||!isFinite(v)) return {ok:false,v,why:'숫자로 변환 불가'};
+      if(type==='int'&&!Number.isInteger(v)) return {ok:false,v,why:'정수 아님'};
+      if(f.min!==undefined&&v<f.min) return {ok:false,v,why:'최솟값 미만'};
+      if(f.max!==undefined&&v>f.max) return {ok:false,v,why:'최댓값 초과'};
+      return {ok:true,v};
+    }
+    case 'bool': { if(typeof v==='string') v=v==='true'?true:(v==='false'?false:v); if(typeof v!=='boolean') return {ok:false,v,why:'불리언 아님'}; return {ok:true,v}; }
+    case 'enum': return f.values.includes(v)?{ok:true,v}:{ok:false,v,why:'허용값 아님 ('+v+')'};
+    case 'arr': return Array.isArray(v)?{ok:true,v}:{ok:false,v,why:'배열 아님'};
+    default: return {ok:true,v};
+  }
+}
+function validate(table,rec){
+  const sc=SCHEMAS[table],out={},errors=[];
+  for(const [k,f] of Object.entries(sc.fields)){
+    const r=coerce(f.t,rec[k],f);
+    if(!r.ok) errors.push(k+': '+(r.why||'유효하지 않음')); else out[k]=r.v;
+  }
+  return {ok:errors.length===0,value:out,errors};
+}
+const NOW='2026-08-22T12:00:00.000Z';
+function stableHash(o){ return JSON.stringify(Object.keys(o).filter(k=>!META.includes(k)&&k!=='_hash').sort().map(k=>[k,o[k]])); }
+
+/* ---------------- DAL — 유일한 데이터 접근 경로 ---------------- */
+const DAL=(()=>{
+  let db={},quarantine=[],seq=0;
+  function normalize(table,raw){
+    const v=validate(table,raw);
+    if(!v.ok) return {ok:false,errors:v.errors,raw};
+    const rec=v.value; rec.created_at_meta=NOW; rec.updated_at=NOW; rec.rev=1; rec.deleted_at=null; rec._hash=stableHash(rec);
+    return {ok:true,rec};
+  }
+  function load(){
+    db={};quarantine=[];seq=0;
+    const src=JSON.parse(JSON.stringify(FIXTURES));
+    src.deal_events=src.deal_events.map(a=>({id:a[0],item_id:a[1],from_status:a[2],to_status:a[3],actor:a[4],ts:a[5],reason:a[6]}));
+    for(const table of Object.keys(SCHEMAS)){
+      db[table]=[]; const seen=new Set();
+      for(const raw of (src[table]||[])){
+        const n=normalize(table,raw);
+        if(!n.ok){ quarantine.push({table,id:raw.id||'(id 없음)',reasons:n.errors,source:raw}); continue; }
+        if(seen.has(n.rec.id)){ quarantine.push({table,id:n.rec.id,reasons:['id 중복'],source:raw}); continue; }
+        seen.add(n.rec.id); db[table].push(n.rec);
+      }
+    }
+    for(const table of Object.keys(SCHEMAS)){
+      const keep=[];
+      for(const rec of db[table]){
+        const bad=[];
+        for(const [k,f] of Object.entries(SCHEMAS[table].fields)){
+          if(f.t!=='ref') continue;
+          const val=rec[k];
+          if((val===''||val===null)&&(f.nullable||!f.req)) continue;
+          if(!(db[f.ref]||[]).some(r=>r.id===val&&!r.deleted_at)) bad.push(k+': 참조 대상 없음 ('+val+')');
+        }
+        if(bad.length) quarantine.push({table,id:rec.id,reasons:bad,source:rec}); else keep.push(rec);
+      }
+      db[table]=keep;
+    }
+  }
+  const live=t=>(db[t]||[]).filter(r=>!r.deleted_at);
+  return {
+    load, reset(){ load(); CLOCK.reset(); SHEET_QUEUE.length=0; },
+    tables(){ return Object.keys(SCHEMAS); },
+    all(t){ return live(t).map(r=>({...r})); },
+    raw(t){ return (db[t]||[]).map(r=>({...r})); },
+    get(t,id){ const r=live(t).find(x=>x.id===id); return r?{...r}:null; },
+    quarantine(){ return quarantine.map(q=>({...q})); },
+    nextId(p){ seq+=1; return p+'_'+String(Date.now()).slice(-6)+String(seq).padStart(2,'0'); },
+    upsertById(t,rec){
+      const v=validate(t,rec); if(!v.ok) return {ok:false,errors:v.errors};
+      const val=v.value;
+      for(const [k,f] of Object.entries(SCHEMAS[t].fields)){
+        if(f.t!=='ref') continue; const x=val[k];
+        if((x===''||x===null)&&(f.nullable||!f.req)) continue;
+        if(!live(f.ref).some(r=>r.id===x)) return {ok:false,errors:[k+': 참조 대상 없음 ('+x+')']};
+      }
+      const arr=db[t],i=arr.findIndex(r=>r.id===val.id),h=stableHash(val);
+      if(i<0){ const rec2={...val,created_at_meta:NOW,updated_at:NOW,rev:1,deleted_at:null,_hash:h}; arr.push(rec2); return {ok:true,rec:{...rec2},changed:true}; }
+      if(arr[i]._hash===h) return {ok:true,rec:{...arr[i]},changed:false};
+      arr[i]={...arr[i],...val,updated_at:NOW,rev:arr[i].rev+1,_hash:h};
+      return {ok:true,rec:{...arr[i]},changed:true};
+    },
+    softDelete(t,id,reason){ const r=(db[t]||[]).find(x=>x.id===id); if(!r) return {ok:false}; r.deleted_at=NOW; r.rev+=1; r._delete_reason=reason||''; return {ok:true}; }
+  };
+})();
+
+/* =====================================================================
+   거래 상태 기계 + 자동 전환 알고리즘
+   대기 → 예약 → 완료
+   예약 --취소--> (지금 <= 픽업마감-30분) ? 대기(재판매) : 취소(폐기)
+   대기 --(지금 > 픽업마감-30분)--> 취소 (예약 마감 · 자동 폐기)
+   예약 --(지금 > 픽업마감, 미수령)--> 취소 (시간 초과)
+   ===================================================================== */
+const TRANSITIONS={ '대기':['예약','취소'], '예약':['완료','대기','취소'], '완료':[], '취소':[] };
+function reserveDeadline(it){ return toMin(it.pickup_end)-RESERVE_CUTOFF_MIN; }
+function isReservable(it){ return it.deal_status===DEAL.WAIT && CLOCK.min()<=reserveDeadline(it); }
+function slotsFor(it){
+  const s=toMin(it.pickup_start), e=toMin(it.pickup_end), out=[];
+  let t=Math.ceil(s/SLOT_MIN)*SLOT_MIN;
+  for(; t<=e; t+=SLOT_MIN){ if(t>=CLOCK.min() && t<=e) out.push(fromMin(t)); }
+  return out;
+}
+function logDeal(itemId,from,to,actor,reason){
+  DAL.upsertById('deal_events',{id:DAL.nextId('de'),item_id:itemId,from_status:from||'',to_status:to,actor,ts:CLOCK.stamp(),reason});
+}
+function setDealStatus(itemId,to,actor,reason,extra){
+  const it=DAL.get('items',itemId); if(!it) return {ok:false,error:'거래 없음'};
+  if(!(TRANSITIONS[it.deal_status]||[]).includes(to)) return {ok:false,error:'허용되지 않은 전이: '+it.deal_status+' → '+to};
+  /* 30분 규칙은 상태 기계 안에서 강제한다 — 호출 경로가 달라도 우회할 수 없다 */
+  if(it.deal_status===DEAL.RSV && to===DEAL.WAIT && CLOCK.min()>reserveDeadline(it))
+    return {ok:false,error:'예약 마감('+fromMin(reserveDeadline(it))+') 경과 — 대기로 되돌릴 수 없습니다. 취소(폐기)만 가능합니다.'};
+  if(to===DEAL.RSV && CLOCK.min()>reserveDeadline(it))
+    return {ok:false,error:'예약 마감('+fromMin(reserveDeadline(it))+') 경과 — 예약할 수 없습니다.'};
+  const from=it.deal_status;
+  const r=DAL.upsertById('items',{...it,deal_status:to,...(extra||{})});
+  if(!r.ok) return {ok:false,error:r.errors.join(', ')};
+  logDeal(itemId,from,to,actor,reason);
+  SheetSync.push(DAL.get('items',itemId),reason);
+  return {ok:true,from,to};
+}
+/* 시간 기반 자동 전환 — 시계가 움직일 때마다 실행 */
+function runAutoTransitions(){
+  const now=CLOCK.min(); const changed=[];
+  for(const it of DAL.all('items')){
+    if(it.deal_status===DEAL.WAIT && now>reserveDeadline(it)){
+      const r=setDealStatus(it.id,DEAL.CANCEL,'system','예약 마감(픽업 종료 '+RESERVE_CUTOFF_MIN+'분 전) 경과 · 자동 폐기');
+      if(r.ok) changed.push(it.title+' 대기→취소');
+    } else if(it.deal_status===DEAL.RSV && now>toMin(it.pickup_end)){
+      const rs=DAL.all('reservations').find(x=>x.item_id===it.id&&x.status==='예약');
+      if(rs) DAL.upsertById('reservations',{...rs,status:'취소',cancel_reason:'픽업 시간 초과 · 미수령'});
+      const r=setDealStatus(it.id,DEAL.CANCEL,'system','픽업 시간 초과 · 미수령으로 자동 폐기');
+      if(r.ok) changed.push(it.title+' 예약→취소');
+    }
+  }
+  return changed;
+}
+/* 예약 취소 — 30분 규칙에 따라 대기 복귀 또는 폐기 */
+function cancelReservation(rsvId,actor,why){
+  const rs=DAL.get('reservations',rsvId); if(!rs) return {ok:false,error:'예약 없음'};
+  const it=DAL.get('items',rs.item_id); if(!it) return {ok:false,error:'거래 없음'};
+  const back=CLOCK.min()<=reserveDeadline(it);
+  const to=back?DEAL.WAIT:DEAL.CANCEL;
+  const reason=back
+    ? '예약 취소 · 마감 '+RESERVE_CUTOFF_MIN+'분 전 이내이므로 대기로 복귀(재판매)'
+    : '예약 취소 · 마감 '+RESERVE_CUTOFF_MIN+'분 전을 지나 자동 폐기';
+  DAL.upsertById('reservations',{...rs,status:'취소',cancel_reason:(why||'')+(why?' · ':'')+reason});
+  const r=setDealStatus(it.id,to,actor,reason,{reserved_slot:''});
+  return r.ok?{ok:true,to,reason}:r;
+}
+
+/* =====================================================================
+   구글 시트 거래 원장 동기화 (아웃박스 패턴)
+   1 거래(상품) = 1 행. 헤더는 SHEET.headers 와 정확히 일치.
+   ===================================================================== */
+const SHEET_QUEUE=[];
+const money=n=>'₩'+Number(n).toLocaleString('ko-KR');
+function sheetRow(it,idx){
+  const st=DAL.get('stores',it.store_id)||{name:'',address:''};
+  return [ String(idx), st.name, st.address, it.title,
+    it.pickup_start+' ~ '+it.pickup_end, String(it.qty),
+    (it.weight_g>=1000?(it.weight_g/1000)+'kg':it.weight_g+'g'),
+    money(it.price_orig), money(it.price_sale), it.deal_status, it.reserved_slot||'' ];
+}
+function ledgerSorted(){ return DAL.all('items').sort((a,b)=>a.listed_at.localeCompare(b.listed_at)); }
+function ledgerRows(){ return ledgerSorted().map((it,i)=>sheetRow(it,i+1)); }
+function ledgerIds(){ return ledgerSorted().map(it=>it.id); }
+const SheetSync={
+  push(it,reason){
+    if(!it) return;
+    SHEET_QUEUE.push({event_id:DAL.nextId('sh'),item_id:it.id,ts:CLOCK.stamp(),reason:reason||'',
+      row:sheetRow(it,DAL.all('items').findIndex(x=>x.id===it.id)+1),
+      sent:false,error:''});
+    this.flush();
+  },
+  /* Apps Script Web App 이 설정되어 있고 외부 호출이 허용된 환경에서만 실제 전송.
+     아티팩트 샌드박스(CSP)에서는 외부 요청이 차단되므로 큐에만 적재하고 화면·CSV 로 내보낸다. */
+  async flush(){
+    if(!SHEET.endpoint || !SHEET.autoSend || typeof fetch!=='function') return;
+    const pend=SHEET_QUEUE.filter(q=>!q.sent);
+    for(const q of pend){
+      try{
+        await fetch(SHEET.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body:JSON.stringify({spreadsheetId:SHEET.id,headers:SHEET.headers,row:q.row,item_id:q.item_id,event_id:q.event_id})});
+        q.sent=true; SHEET.lastResult=CLOCK.stamp()+' 전송 성공 · '+q.row[3]+' → '+q.row[9];
+      }catch(e){ q.error=String(e&&e.message||e); SHEET.lastResult=CLOCK.stamp()+' 전송 실패 · '+q.error; }
+    }
+  },
+  /* 시트를 앱의 현재 상태로 통째로 맞춘다 (건수 재부여 포함) */
+  async replaceAll(){
+    if(!SHEET.endpoint) return {ok:false,error:'엔드포인트가 없습니다'};
+    try{
+      await fetch(SHEET.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({spreadsheetId:SHEET.id,headers:SHEET.headers,rows:ledgerRows(),ids:ledgerIds(),mode:'replace'})});
+      SHEET.lastResult=CLOCK.stamp()+' 전체 동기화 요청 전송 ('+ledgerRows().length+'행)';
+      return {ok:true};
+    }catch(e){ SHEET.lastResult=CLOCK.stamp()+' 전체 동기화 실패 · '+e.message; return {ok:false,error:e.message}; }
+  },
+  tsv(){ return [SHEET.headers.join('\t')].concat(ledgerRows().map(r=>r.join('\t'))).join('\n'); },
+  csv(){ const esc=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+    return '﻿'+[SHEET.headers.map(esc).join(',')].concat(ledgerRows().map(r=>r.map(esc).join(','))).join('\n'); }
+};
+
+DAL.load();
+
+/* ---------------- verify:data — 7개 검사 ---------------- */
+function verifyData(){
+  const checks=[],add=(id,name,pass,detail)=>checks.push({id,name,pass,detail});
+  const tables=DAL.tables(); let total=0; tables.forEach(t=>total+=DAL.raw(t).length);
+  const q=DAL.quarantine();
+  const qIds=q.map(x=>x.id).sort(), seeded=[...SEED_MANIFEST.malformed].sort();
+  add(1,'스키마 일치 / 픽스처 분할',JSON.stringify(qIds)===JSON.stringify(seeded),
+    '정상 '+total+'행 + 격리 '+q.length+'행. 격리 id='+JSON.stringify(qIds)+', 시드 매니페스트='+JSON.stringify(seeded));
+  let dup=0,empty=0,ids=0;
+  tables.forEach(t=>{const s=new Set();DAL.raw(t).forEach(r=>{ids++;if(!r.id||!String(r.id).trim())empty++;if(s.has(r.id))dup++;s.add(r.id);});});
+  add(2,'id 존재·유일·비어있지 않음',dup===0&&empty===0,'검사 '+ids+'행 · 중복 '+dup+'건 · 빈 id '+empty+'건');
+  let refs=0,dang=0,dl=[];
+  tables.forEach(t=>{const fs=Object.entries(SCHEMAS[t].fields).filter(([,f])=>f.t==='ref');
+    DAL.all(t).forEach(r=>fs.forEach(([k,f])=>{const v=r[k];if(v===''||v===null)return;refs++;
+      if(!DAL.all(f.ref).some(x=>x.id===v)){dang++;dl.push(t+'.'+r.id+'.'+k+'→'+v);}}));});
+  add(3,'참조 무결성',dang===0,'참조 '+refs+'건 검사 · 끊긴 참조 '+dang+'건'+(dang?' ['+dl.join(', ')+']':''));
+  let scan=0,fail=0;
+  tables.forEach(t=>DAL.all(t).forEach(r=>{scan++;if(!validate(t,r).ok)fail++;}));
+  add(4,'타입 변환 (전수 검사)',fail===0,'전수 '+scan+'행 (총 '+total+'행 < 300 → 샘플링 없음) · 실패 '+fail+'행');
+  let cf=0,cs=0;
+  tables.forEach(t=>{const fs=Object.entries(SCHEMAS[t].fields);
+    DAL.all(t).forEach(r=>fs.forEach(([k,f])=>{if(!(f.req||f.t==='enum'||f.min!==undefined||f.max!==undefined))return;cs++;
+      if(!coerce(f.t,r[k],f).ok)cf++;}));});
+  add(5,'필수·enum·범위 제약',cf===0,'제약 '+cs+'건 검사 · 위반 '+cf+'건');
+  const t0=DAL.all('notices').length,base=DAL.get('notices','nt_01');
+  const mod={...base,title:'멱등성 검사용 제목'}; delete mod._hash;
+  const r1=DAL.upsertById('notices',mod),rev1=DAL.get('notices','nt_01').rev;
+  const r2=DAL.upsertById('notices',mod),rev2=DAL.get('notices','nt_01').rev;
+  const t1=DAL.all('notices').length;
+  add(6,'upsert 멱등성',t0===t1&&rev1===base.rev+1&&rev2===rev1&&r1.changed===true&&r2.changed===false,
+    '행 수 '+t0+'→'+t1+' · rev '+base.rev+'→'+rev1+'→'+rev2+' (2회차 changed='+r2.changed+')');
+  DAL.upsertById('notices',{...base});
+  add(7,'격리(quarantine) 내용',q.every(x=>SEED_MANIFEST.malformed.includes(x.id))&&q.length===SEED_MANIFEST.malformed.length,
+    q.length+'행 격리 · 전부 시드 매니페스트에 명시된 의도적 불량 레코드: '+q.map(x=>x.id+' ('+x.reasons.length+'개 사유)').join(', '));
+  return {pass:checks.every(c=>c.pass),passed:checks.filter(c=>c.pass).length,total:checks.length,rows:total,quarantined:q.length,checks};
+}
+function healthCheck(){ return {status:'ok',demo_mode:DEMO_MODE,tables:DAL.tables().length,rows:DAL.tables().reduce((a,t)=>a+DAL.raw(t).length,0),clock:CLOCK.stamp()}; }
+</script>
+<script>
+/* =====================================================================
+   ONGI — UI / router. 로그인 없음, 역할은 UI 에서 전환.
+   ===================================================================== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>Number(n).toLocaleString('ko-KR')+'원';
+const dist=m=>m<1000?m+'m':(m/1000).toFixed(1)+'km';
+const wgt=g=>g>=1000?(g/1000)+'kg':g+'g';
+const ALLERGENS=['밀','우유','달걀','대두','견과류','복숭아','돼지고기','해당 없음'];
+const DEMO_USER='u_01', DEMO_STORE='st_01', PAGE=6;
+
+const ROLES=[{id:'consumer',label:'소비자'},{id:'owner',label:'사장님'},{id:'admin',label:'관리자'}];
+const FEATURES=[
+ {id:'c-list',role:'consumer',code:'A2',name:'탐색 · 검색 · 필터 · 정렬',desc:'내 주변 마감 상품을 카테고리·가격·거리·알레르기로 걸러 봅니다.'},
+ {id:'c-detail',role:'consumer',code:'A3',name:'상품 상세 · 안전 정보',desc:'사진, 구성 품목, 소비기한, 보관 방법, 알레르기 정보를 확인합니다.',enter:()=>{ST.cur.item=ST.cur.item||'itm_01';}},
+ {id:'c-reserve',role:'consumer',code:'A4',name:'픽업 시간 예약 · 결제',desc:'픽업 가능 시간 안에서 30분 단위로 예약 시간을 고르고 결제합니다.',enter:()=>{ST.cur.item=ST.cur.item||'itm_01';}},
+ {id:'c-track',role:'consumer',code:'A8',name:'예약 현황 · 픽업번호',desc:'대기 → 예약 → 완료 단계와 6자리 픽업번호, 취소 규칙을 확인합니다.'},
+ {id:'c-orders',role:'consumer',code:'A10',name:'예약 내역 · 재예약 · 리뷰',desc:'지난 예약을 보고 다시 예약하거나 리뷰를 작성합니다.'},
+ {id:'c-favorites',role:'consumer',code:'A10',name:'즐겨찾기 · 쿠폰함',desc:'즐겨찾기 매장과, 비어 있는 쿠폰함(빈 상태 화면)을 봅니다.'},
+ {id:'c-donations',role:'consumer',code:'A12',name:'기부처 리스트 (전시용)',desc:'판매 수익의 10%를 현금으로 전달한 기부처와 금액을 공개합니다.'},
+ {id:'c-impact',role:'consumer',code:'A10',name:'나의 임팩트 · 공지',desc:'내가 구한 끼니와 절감량, 그리고 공지 1건(단일 항목 화면).'},
+ {id:'c-support',role:'consumer',code:'A11',name:'고객센터 · FAQ · 문의',desc:'FAQ 아코디언과 문의 접수 폼.'},
+ {id:'o-dash',role:'owner',code:'B5',name:'사장님 대시보드',desc:'오늘 거래 상태별 건수와 회수 금액, 예약 마감 임박 알림.'},
+ {id:'o-new',role:'owner',code:'B2',name:'상품 등록 (사진 · 픽업 시간)',desc:'사진을 올리고 픽업 가능 시간을 영업시간과 별도로 지정해 등록합니다.'},
+ {id:'o-deals',role:'owner',code:'B3',name:'거래 관리 · 픽업 확인',desc:'예약 확인, 픽업번호 확인 후 완료 처리, 취소 처리를 합니다.'},
+ {id:'o-items',role:'owner',code:'B2',name:'내 상품 · 상태 관리',desc:'등록한 거래의 상태와 픽업 예약 시간을 한 표에서 확인합니다.'},
+ {id:'o-hours',role:'owner',code:'B4',name:'영업시간 · 픽업 가능 시간',desc:'영업시간과 별개로 기본 픽업 가능 시간을 설정합니다.'},
+ {id:'o-settle',role:'owner',code:'B5',name:'정산 · 기부 적립',desc:'판매액·수수료·정산 예정액과 이번 달 기부 적립액(10%).'},
+ {id:'a-approve',role:'admin',code:'D',name:'매장 승인',desc:'가입 신청 승인/반려. 승인 전 상품은 노출되지 않습니다.'},
+ {id:'a-status',role:'admin',code:'D',name:'거래 상태 자동 전환 엔진',desc:'시각을 옮겨 대기·예약·완료·취소 자동 전환 규칙을 그대로 확인합니다.'},
+ {id:'a-donations',role:'admin',code:'D',name:'기부 집행 관리',desc:'적립된 10%를 기부처별로 집행하고 전시용 목록에 반영합니다.'},
+ {id:'a-ops',role:'admin',code:'D',name:'운영 현황',desc:'상태별 거래 건수, 절감량, 기부 누계.'},
+ {id:'a-sheet',role:'admin',code:'E',name:'구글 시트 거래 원장',desc:'시트와 동일한 11개 열로 전체 거래를 보고, 복사·CSV로 내보내고 연동을 설정합니다.'},
+ {id:'a-data',role:'admin',code:'E',name:'데이터 정합성 검사',desc:'verify:data 7개 검사를 실행하고 격리된 레코드를 확인합니다.'}
+];
+
+const newFilters=()=>({q:'',qraw:'',cats:new Set(),now:false,price:'',dist:'',allergy:new Set()});
+const ST={role:'consumer',view:'demo-index',fav:new Set(['st_01']),f:newFilters(),sort:'near',page:1,
+  cur:{item:null,rsv:null},slot:'',photo:'',autolog:[],notify:''};
+
+/* ---------------- helpers ---------------- */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);}
+function askConfirm(msg,onYes){
+  const w=document.createElement('div');
+  w.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:24px';
+  w.innerHTML='<div class="panel" style="max-width:440px"><b>확인이 필요합니다</b><p style="margin-top:10px;font-size:15px;line-height:1.6;white-space:pre-line">'+esc(msg)+'</p>'+
+    '<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn btn-sm btn-out" data-no>취소</button><button class="btn btn-sm btn-primary" data-yes>확인</button></div></div>';
+  w.addEventListener('click',ev=>{if(ev.target.closest('[data-yes]')){w.remove();onYes();}else if(ev.target.closest('[data-no]')||ev.target===w){w.remove();}});
+  document.body.appendChild(w); const y=w.querySelector('[data-yes]'); if(y) y.focus();
+}
+function icon(n,s=48){return '<svg width="'+s+'" height="'+s+'" aria-hidden="true"><use href="#'+esc(n)+'"/></svg>';}
+function storeOf(i){return DAL.get('stores',i.store_id)||{name:'(알 수 없음)',dong:'',address:'',rating:0,icon:'i-store'};}
+function pct(i){return Math.round((1-i.price_sale/i.price_orig)*100);}
+function media(i,h){ return i.photo
+  ? '<img class="photo" src="'+i.photo+'" alt="'+esc(i.title)+' 사진" style="'+(h?'height:'+h+'px;':'')+'">'
+  : '<div class="thumb"'+(h?' style="aspect-ratio:auto;height:'+h+'px"':'')+'>'+icon(i.icon,h?Math.round(h*0.6):90)+'</div>'; }
+const SBADGE={'대기':'badge','예약':'badge dark','완료':'badge ok-b','취소':'badge line'};
+function sbadge(s){return '<span class="'+(SBADGE[s]||'badge line')+'">'+esc(s)+'</span>';}
+function deadlineText(it){
+  const d=reserveDeadline(it), left=d-CLOCK.min();
+  if(it.deal_status!=='대기') return '';
+  return left>=0 ? '예약 마감까지 '+left+'분 ('+fromMin(d)+')' : '예약 마감 경과';
+}
+function itemCard(i){
+  const st=storeOf(i), can=isReservable(i);
+  return '<article class="card hov" style="display:flex;flex-direction:column">'+
+   '<div'+(can?'':' style="filter:grayscale(.85);opacity:.6"')+'>'+media(i)+'</div>'+
+   '<div class="pad" style="flex:1;display:flex;flex-direction:column;gap:8px">'+
+   '<div class="row" style="gap:6px">'+sbadge(i.deal_status)+(can?'<span class="badge line">'+pct(i)+'% 할인</span>':'')+'</div>'+
+   '<h4 style="font-family:var(--ff-d);font-size:1.05rem;margin:0">'+esc(i.title)+'</h4>'+
+   '<div class="note">'+esc(st.name)+' · '+dist(i.distance_m)+'<br>픽업 가능 '+esc(i.pickup_start)+'–'+esc(i.pickup_end)+' · '+wgt(i.weight_g)+'</div>'+
+   (can?'<div class="note" style="color:var(--brand-deep);font-weight:700">'+esc(deadlineText(i))+'</div>':'')+
+   '<div class="row" style="margin-top:auto;justify-content:space-between"><div><span class="strike">'+won(i.price_orig)+'</span><div class="price">'+won(i.price_sale)+'</div></div>'+
+   '<button class="btn btn-sm '+(can?'btn-primary':'btn-out')+'" data-item="'+esc(i.id)+'">'+(can?'보기':'상세')+'</button></div>'+
+   '</div></article>';
+}
+function dealSteps(s){
+  const seq=['대기','예약','완료'];
+  if(s==='취소') return '<div class="steps4"><div class="st cur" style="background:var(--ink);color:var(--paper)">취소 · 폐기</div></div>';
+  const at=seq.indexOf(s);
+  return '<div class="steps4">'+seq.map((x,n)=>'<div class="st '+(n<at?'done':(n===at?'cur':''))+'">'+x+'</div>').join('')+'</div>';
+}
+function impact(){
+  const done=DAL.all('items').filter(i=>i.deal_status==='완료');
+  const kg=done.reduce((a,i)=>a+i.weight_g,0)/1000;
+  const meals=Math.round(kg/0.5);
+  const sales=done.reduce((a,i)=>a+i.price_sale,0);
+  return {kg:Math.round(kg*10)/10,meals,money:Math.round(kg*4000),co2:Math.round(kg*2.5*10)/10,
+    stores:new Set(DAL.all('items').map(i=>i.store_id)).size,
+    donated:DAL.all('donations').reduce((a,d)=>a+d.amount,0),
+    pool:Math.round(sales*0.1)};
+}
+function shrinkImage(file,cb){
+  const fr=new FileReader();
+  fr.onload=()=>{ const img=new Image();
+    img.onload=()=>{ const max=900, r=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas'); c.width=Math.round(img.width*r); c.height=Math.round(img.height*r);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      cb(c.toDataURL('image/jpeg',0.72)); };
+    img.onerror=()=>cb(''); img.src=fr.result; };
+  fr.onerror=()=>cb(''); fr.readAsDataURL(file);
+}
+
+/* ---------------- views ---------------- */
+const V={};
+
+V['demo-index']=()=>{
+  const g=r=>FEATURES.filter(f=>f.role===r).map(f=>
+    '<button data-feat="'+f.id+'"><div class="fid">'+f.code+' · '+esc(f.id)+'</div><h4>'+esc(f.name)+'</h4><p>'+esc(f.desc)+'</p></button>').join('');
+  return '<section class="view on"><div class="vh"><div><div class="vt">전체 기능 데모</div>'+
+   '<p class="note" style="margin-top:8px;max-width:62ch">로그인 없이 아래 '+FEATURES.length+'개 기능 전부를 이 화면에서 바로 열 수 있습니다. 역할은 상단에서 전환하고, 상단 시계를 옮기면 거래 상태 자동 전환이 실제로 동작합니다. 모든 데이터는 합성 데이터입니다.</p></div>'+
+   '<span class="badge">기능 '+FEATURES.length+'개</span></div>'+
+   ROLES.map(r=>'<h3 style="margin:30px 0 14px">'+esc(r.label)+'</h3><div class="feat">'+g(r.id)+'</div>').join('')+
+   '<div class="panel" style="margin-top:34px"><b>거래 상태 규칙</b>'+
+   '<div class="kv"><span>대기 → 예약</span><b>소비자가 30분 단위 픽업 시간 선택 후 결제</b></div>'+
+   '<div class="kv"><span>예약 → 완료</span><b>매장에서 픽업번호 확인</b></div>'+
+   '<div class="kv"><span>예약 취소</span><b>픽업 마감 30분 전까지 → 대기(재판매) / 이후 → 취소(폐기)</b></div>'+
+   '<div class="kv"><span>자동 폐기</span><b>대기 상태로 예약 마감 경과 시, 예약 상태로 픽업 시간 초과 시 → 취소</b></div></div>'+
+   '<div class="panel" style="margin-top:16px"><b>데모 안전장치</b>'+
+   '<div class="kv"><span>DEMO_MODE</span><b>on (단일 스위치)</b></div>'+
+   '<div class="kv"><span>데이터 저장소</span><b>demo-mock · 구글 시트 원장은 화면·CSV로 내보내기</b></div>'+
+   '<div class="kv"><span>쓰기 범위</span><b>이 브라우저 세션 한정 · 새로고침 시 초기화</b></div></div></section>';
+};
+
+V['c-list']=()=>{
+  const q=DAL.quarantine(), f=ST.f;
+  let items=DAL.all('items').filter(i=>{const s=storeOf(i);return s.approved&&!s.paused;});
+  if(f.q) items=items.filter(i=>(i.title+storeOf(i).name+i.components).includes(f.q));
+  if(f.cats.size) items=items.filter(i=>f.cats.has(i.category));
+  if(f.now) items=items.filter(i=>isReservable(i));
+  if(f.price) items=items.filter(i=>{const p=i.price_sale;return f.price==='a'?p<=3000:f.price==='b'?p<=5000:f.price==='c'?p<=10000:p>10000;});
+  if(f.dist) items=items.filter(i=>i.distance_m<=Number(f.dist));
+  if(f.allergy.size) items=items.filter(i=>!i.allergens.some(a=>f.allergy.has(a)));
+  const sorts={near:(a,b)=>a.distance_m-b.distance_m,soon:(a,b)=>toMin(a.pickup_end)-toMin(b.pickup_end),
+    disc:(a,b)=>pct(b)-pct(a),rate:(a,b)=>storeOf(b).rating-storeOf(a).rating};
+  items.sort(sorts[ST.sort]);
+  const pages=Math.max(1,Math.ceil(items.length/PAGE)); if(ST.page>pages) ST.page=pages;
+  const view=items.slice(0,ST.page*PAGE);
+  const cats=['베이커리','도시락·반찬','카페·음료','신선식품','정육·수산','기타'];
+  return '<section class="view on"><div class="vh"><div class="vt">내 주변 마감 상품</div>'+
+    '<span class="badge line">지금 '+CLOCK.hhmm()+'</span></div>'+
+    (q.length?'<div class="err" style="margin:12px 0">불러오지 못한 상품이 '+q.length+'건 있습니다. 상품 정보에 오류가 있어 목록에서 제외했습니다. (관리자 → 데이터 정합성 검사에서 확인)</div>':'')+
+    '<div class="panel" style="margin:14px 0"><input class="field" id="fq" placeholder="매장명 또는 상품명 검색 (2글자 이상)" value="'+esc(f.qraw)+'">'+
+    '<div class="row" style="margin-top:12px">'+cats.map(c=>'<button class="chip" data-cat="'+esc(c)+'" aria-pressed="'+f.cats.has(c)+'">'+esc(c)+'</button>').join('')+'</div>'+
+    '<div class="row" style="margin-top:12px">'+
+      '<button class="chip" data-now aria-pressed="'+f.now+'">지금 예약 가능</button>'+
+      '<select class="field" id="fprice" style="width:auto"><option value="">가격 전체</option><option value="a">~3,000원</option><option value="b">~5,000원</option><option value="c">~10,000원</option><option value="d">10,000원 초과</option></select>'+
+      '<select class="field" id="fdist" style="width:auto"><option value="">거리 전체</option><option value="1000">1km 이내</option><option value="3000">3km 이내</option><option value="5000">5km 이내</option></select>'+
+      '<select class="field" id="fsort" style="width:auto"><option value="near">가까운 순</option><option value="soon">마감 임박 순</option><option value="disc">할인율 높은 순</option><option value="rate">평점 높은 순</option></select>'+
+    '</div>'+
+    '<div class="row" style="margin-top:12px"><span class="note">알레르기 제외:</span>'+ALLERGENS.filter(a=>a!=='해당 없음').map(a=>'<button class="chip btn-sm" data-alg="'+esc(a)+'" aria-pressed="'+f.allergy.has(a)+'">'+esc(a)+'</button>').join('')+'</div>'+
+    '<div class="row" style="margin-top:12px;justify-content:space-between"><b>결과 '+items.length+'건</b><button class="btn btn-sm btn-out" data-clear>필터 초기화</button></div></div>'+
+    (items.length?'<div class="cards">'+view.map(itemCard).join('')+'</div>'+
+      '<div class="row" style="justify-content:center;margin-top:24px">'+(ST.page<pages?'<button class="btn btn-accent" data-more>더 보기 ('+view.length+'/'+items.length+')</button>':'<span class="note">'+items.length+'건 전부 표시했습니다</span>')+'</div>'
+      :'<div class="state"><b>조건에 맞는 상품이 없습니다.</b><p class="note" style="margin-top:8px">필터를 줄이거나 초기화해 보세요.</p><button class="btn btn-sm btn-primary" data-clear style="margin-top:14px">필터 초기화</button></div>')+
+    '</section>';
+};
+
+V['c-detail']=()=>{
+  const i=DAL.get('items',ST.cur.item); if(!i) return '<section class="view on"><div class="state">상품을 찾을 수 없습니다.</div></section>';
+  const st=storeOf(i), can=isReservable(i);
+  return '<section class="view on"><div class="vh"><div class="vt">상품 상세</div><button class="btn btn-sm btn-out" data-go="c-list">← 목록</button></div>'+
+   '<div class="panels two" style="margin-top:16px"><div class="card">'+media(i,300)+
+   '<div class="pad"><div class="row">'+sbadge(i.deal_status)+'<span class="badge line">'+pct(i)+'% 할인</span><span class="badge line">'+wgt(i.weight_g)+' · '+i.qty+'개</span></div>'+
+   '<h3 style="margin:12px 0 6px">'+esc(i.title)+'</h3><p class="note">'+esc(st.name)+' · '+esc(st.address)+' · '+dist(i.distance_m)+' · ★ '+st.rating+'</p>'+
+   '<p style="margin-top:14px;font-size:15px;line-height:1.7">'+esc(i.components)+'</p></div></div>'+
+   '<div class="stack"><div class="panel"><b>안전 정보</b>'+
+     '<div class="kv"><span>소비기한</span><b>'+esc(i.expiry_at)+'</b></div>'+
+     '<div class="kv"><span>보관 방법</span><b>'+esc(i.storage)+'</b></div>'+
+     '<div class="kv"><span>조리 후 경과</span><b>'+i.cooked_hours+'시간</b></div>'+
+     '<div class="kv"><span>알레르기</span><b>'+esc(i.allergens.join(', '))+'</b></div>'+
+     '<p class="note" style="margin-top:10px">매장이 직접 입력한 정보입니다.</p></div>'+
+   '<div class="panel"><div class="kv"><span>정가</span><span class="strike">'+won(i.price_orig)+'</span></div>'+
+     '<div class="kv"><span>제공 가격</span><b class="price">'+won(i.price_sale)+'</b></div>'+
+     '<div class="kv"><span>픽업 가능 시간</span><b>'+esc(i.pickup_start)+' ~ '+esc(i.pickup_end)+'</b></div>'+
+     '<div class="kv"><span>예약 마감</span><b>'+fromMin(reserveDeadline(i))+' (픽업 종료 30분 전)</b></div>'+
+     '<div class="kv"><span>거래 상태</span><b>'+esc(i.deal_status)+(i.reserved_slot?' · 픽업 '+esc(i.reserved_slot):'')+'</b></div>'+
+     (can?'<button class="btn btn-primary" style="width:100%;margin-top:14px" data-reserve="'+esc(i.id)+'">픽업 시간 고르고 예약하기</button>'
+        :'<div class="err" style="margin-top:14px">'+(i.deal_status==='대기'?'예약 마감 시각이 지났습니다.':'현재 '+esc(i.deal_status)+' 상태라 예약할 수 없습니다.')+'</div>')+
+     '<button class="btn btn-sm btn-accent" style="width:100%;margin-top:10px" data-fav="'+esc(st.id)+'">'+(ST.fav.has(st.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기 추가')+'</button></div>'+
+   '<div class="panel"><b>이 예약이 만드는 기부</b><p class="note" style="margin-top:8px">제공 가격의 10%인 <b>'+won(Math.round(i.price_sale*0.1))+'</b>이 지역 기부 적립금으로 쌓이고, 매월 초 현금으로 기부처에 전달됩니다.</p>'+
+   '<button class="btn btn-sm btn-out" style="margin-top:10px" data-go="c-donations">기부처 리스트 보기</button></div></div></div></section>';
+};
+
+V['c-reserve']=()=>{
+  const i=DAL.get('items',ST.cur.item); if(!i) return '<section class="view on"><div class="state">상품을 먼저 선택해 주세요.</div></section>';
+  const slots=slotsFor(i), st=storeOf(i), u=DAL.get('users',DEMO_USER), can=isReservable(i);
+  if(ST.slot&&!slots.includes(ST.slot)) ST.slot='';
+  return '<section class="view on"><div class="vh"><div class="vt">픽업 시간 예약</div><button class="btn btn-sm btn-out" data-go="c-detail">← 상세</button></div>'+
+   '<div class="panels two" style="margin-top:16px">'+
+   '<div class="panel"><b>1. 픽업 예정 시간 선택 (30분 단위)</b>'+
+     '<p class="note" style="margin-top:6px">매장이 설정한 픽업 가능 시간 <b>'+esc(i.pickup_start)+' ~ '+esc(i.pickup_end)+'</b> 안에서만 고를 수 있습니다. 현재 시각 '+CLOCK.hhmm()+' 이전 시간은 표시되지 않습니다.</p>'+
+     (slots.length?'<div class="row" style="margin-top:12px">'+slots.map(s=>'<button class="chip slot" data-slot="'+s+'" aria-pressed="'+(ST.slot===s)+'">'+s+'</button>').join('')+'</div>'
+       :'<div class="err" style="margin-top:12px">선택할 수 있는 픽업 시간이 없습니다. 픽업 가능 시간이 이미 지났습니다.</div>')+
+     '<p class="note" style="margin-top:12px">예약 마감: <b>'+fromMin(reserveDeadline(i))+'</b> — 이 시각 이후에는 예약도, 취소 후 재판매도 되지 않고 자동으로 폐기(취소) 처리됩니다.</p></div>'+
+   '<div class="panel"><b>2. 결제</b>'+
+     '<div class="kv" style="margin-top:8px"><span>상품</span><b>'+esc(i.title)+'</b></div>'+
+     '<div class="kv"><span>매장</span><b>'+esc(st.name)+'</b></div>'+
+     '<div class="kv"><span>예약자</span><b>'+esc(u.name)+' ('+esc(u.phone_masked)+')</b></div>'+
+     '<div class="kv"><span>선택한 픽업 시간</span><b>'+(ST.slot?esc(ST.slot):'미선택')+'</b></div>'+
+     '<div class="kv"><span>결제 금액</span><b class="price">'+won(i.price_sale)+'</b></div>'+
+     '<div class="kv"><span>기부 적립 (10%)</span><b>'+won(Math.round(i.price_sale*0.1))+'</b></div>'+
+     '<div class="row" style="margin-top:10px;flex-direction:column;align-items:stretch;gap:8px">'+
+     ['간편결제 (카카오페이)','간편결제 (토스페이)','신용 · 체크카드'].map((p,n)=>'<label class="row" style="cursor:pointer"><input type="radio" name="pm" value="'+n+'" '+(n===0?'checked':'')+'> '+esc(p)+'</label>').join('')+'</div>'+
+     '<label class="row" style="margin-top:12px;cursor:pointer"><input type="checkbox" id="agree"> <span class="note">신선·조리식품의 청약철회 제한과 이용약관에 동의합니다.</span></label>'+
+     '<button class="btn btn-primary" style="width:100%;margin-top:12px" id="btnPay"'+(can&&slots.length?'':' disabled')+'>'+won(i.price_sale)+' 예약 · 결제</button>'+
+     '<p class="note" style="margin-top:10px">데모 결제입니다. 카드번호를 입력하는 화면은 존재하지 않습니다.</p></div></div></section>';
+};
+
+V['c-track']=()=>{
+  const mine=DAL.all('reservations').filter(r=>r.user_id===DEMO_USER);
+  const act=mine.filter(r=>r.status==='예약');
+  const r=DAL.get('reservations',ST.cur.rsv)||act.slice(-1)[0]||mine.slice(-1)[0];
+  if(!r) return '<section class="view on"><div class="vt">예약 현황</div><div class="state" style="margin-top:16px">예약 내역이 없습니다.</div></section>';
+  const i=DAL.get('items',r.item_id), st=storeOf(r);
+  const canCancel=r.status==='예약';
+  const back=i&&CLOCK.min()<=reserveDeadline(i);
+  return '<section class="view on"><div class="vt">예약 현황</div>'+
+   '<div class="panel" style="margin-top:16px">'+dealSteps(i?i.deal_status:r.status)+
+   '<div class="code">'+esc(r.pickup_code)+'</div><p class="note" style="text-align:center;margin-top:10px">매장에서 이 픽업번호를 보여주세요</p>'+
+   '<div class="kv" style="margin-top:16px"><span>상품</span><b>'+esc(i?i.title:'-')+'</b></div>'+
+   '<div class="kv"><span>매장</span><b>'+esc(st.name)+' ('+esc(st.address)+')</b></div>'+
+   '<div class="kv"><span>픽업 가능 시간</span><b>'+(i?esc(i.pickup_start)+' ~ '+esc(i.pickup_end):'-')+'</b></div>'+
+   '<div class="kv"><span>내 픽업 예약 시간</span><b class="price" style="font-size:1.2rem">'+esc(r.slot)+'</b></div>'+
+   '<div class="kv"><span>결제 금액</span><b>'+won(r.amount)+'</b></div>'+
+   '<div class="kv"><span>거래 상태</span><b>'+esc(i?i.deal_status:r.status)+'</b></div>'+
+   (r.cancel_reason?'<div class="err" style="margin-top:12px">'+esc(r.cancel_reason)+'</div>':'')+
+   '<div class="row" style="margin-top:14px"><button class="btn btn-sm btn-accent">매장 전화</button><button class="btn btn-sm btn-out">지도로 보기</button>'+
+   (canCancel?'<button class="btn btn-sm btn-out" data-cancel="'+esc(r.id)+'">예약 취소</button>':'')+'</div>'+
+   (canCancel?'<p class="note" style="margin-top:12px">지금 취소하면 '+(back?'<b>다른 고객이 예약할 수 있도록 "대기" 상태로 되돌아갑니다.</b> (예약 마감 '+fromMin(reserveDeadline(i))+' 이전)':'<b>재판매가 불가능해 바로 "취소"(폐기)로 처리됩니다.</b> (예약 마감 '+fromMin(reserveDeadline(i))+' 경과)')+'</p>':'')+
+   '</div></section>';
+};
+
+V['c-orders']=()=>{
+  const rs=DAL.all('reservations').filter(r=>r.user_id===DEMO_USER).reverse();
+  const revs=DAL.all('reviews');
+  return '<section class="view on"><div class="vt">예약 내역</div>'+
+  (rs.length?rs.map(r=>{const i=DAL.get('items',r.item_id);const has=revs.some(x=>x.reservation_id===r.id&&x.user_id===DEMO_USER);
+   return '<div class="panel" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>'+esc(i?i.title:'-')+'</b>'+sbadge(r.status)+'</div>'+
+   '<div class="kv"><span>'+esc(r.created_at)+' · '+esc(storeOf(r).name)+' · 픽업 '+esc(r.slot)+'</span><b>'+won(r.amount)+'</b></div>'+
+   (r.cancel_reason?'<p class="note" style="margin-top:6px">'+esc(r.cancel_reason)+'</p>':'')+
+   '<div class="row" style="margin-top:10px"><button class="btn btn-sm btn-out" data-reorder="'+esc(r.item_id)+'">다시 예약</button>'+
+   '<button class="btn btn-sm btn-out" data-track="'+esc(r.id)+'">예약 현황</button>'+
+   (r.status==='완료'&&!has?'<button class="btn btn-sm btn-primary" data-review="'+esc(r.id)+'">리뷰 쓰기</button>':'')+
+   (has?'<span class="badge">리뷰 작성 완료</span>':'')+'</div>'+
+   (r.status==='완료'&&!has?'<div id="rev_'+esc(r.id)+'" style="display:none;margin-top:12px"><div class="row">'+[1,2,3,4,5].map(n=>'<button class="chip" data-star="'+esc(r.id)+'|'+n+'">'+'★'.repeat(n)+'</button>').join('')+'</div>'+
+   '<textarea class="field" id="rt_'+esc(r.id)+'" style="margin-top:10px" placeholder="한 줄 후기 (선택)"></textarea>'+
+   '<button class="btn btn-sm btn-primary" style="margin-top:10px" data-revsave="'+esc(r.id)+'">등록</button></div>':'')+
+   '</div>';}).join(''):'<div class="state" style="margin-top:16px">예약 내역이 없습니다.</div>')+'</section>';
+};
+
+V['c-favorites']=()=>{
+  const favs=[...ST.fav].map(id=>DAL.get('stores',id)).filter(Boolean), cps=DAL.all('coupons');
+  return '<section class="view on"><div class="vt">즐겨찾기 · 쿠폰함</div>'+
+   '<h3 style="margin:22px 0 12px">즐겨찾기 매장 '+favs.length+'곳</h3>'+
+   (favs.length?'<div class="cards">'+favs.map(s=>'<div class="card pad hov">'+icon(s.icon,54)+'<h4 style="font-family:var(--ff-d);margin:10px 0 4px">'+esc(s.name)+'</h4><p class="note">'+esc(s.dong)+' · ★ '+s.rating+'</p><button class="btn btn-sm btn-out" style="margin-top:10px" data-fav="'+esc(s.id)+'">해제</button></div>').join('')+'</div>'
+     :'<div class="state">즐겨찾기한 매장이 없습니다.</div>')+
+   '<h3 style="margin:30px 0 12px">쿠폰함</h3>'+
+   (cps.length?'<div class="cards"></div>':'<div class="state"><b>사용 가능한 쿠폰이 없습니다.</b><p class="note" style="margin-top:8px">쿠폰이 발급되면 이곳에 표시됩니다. (의도적으로 비워 둔 컬렉션 — 빈 상태 화면 확인용)</p></div>')+'</section>';
+};
+
+V['c-donations']=()=>{
+  const ds=DAL.all('donations').sort((a,b)=>b.paid_at.localeCompare(a.paid_at));
+  const total=ds.reduce((a,d)=>a+d.amount,0), im=impact();
+  return '<section class="view on"><div class="vt">기부처 리스트</div>'+
+   '<p class="note" style="margin-top:8px;max-width:64ch">온기는 음식을 직접 배달하지 않습니다. 대신 <b>판매 수익의 10%를 현금으로 적립해</b> 지역 기부처에 매월 초 전달하고, 그 내역을 여기에 공개합니다.</p>'+
+   '<div class="panels three" style="margin-top:16px">'+
+   '<div class="panel" style="text-align:center;background:var(--tint-y)"><div class="stat" style="font-size:2.2rem">'+won(total)+'</div><p class="note">누적 기부 금액</p></div>'+
+   '<div class="panel" style="text-align:center"><div class="stat" style="font-size:2.2rem">'+ds.length+'건</div><p class="note">기부 집행 건수</p></div>'+
+   '<div class="panel" style="text-align:center"><div class="stat" style="font-size:2.2rem">'+won(im.pool)+'</div><p class="note">이번 달 적립 중</p></div></div>'+
+   '<div class="scroll" style="margin-top:18px"><table><thead><tr><th>전달일</th><th>기부처</th><th>지역</th><th>사용처</th><th>금액</th><th>대상 기간</th><th>증빙번호</th></tr></thead><tbody>'+
+   ds.map(d=>'<tr><td>'+esc(d.paid_at)+'</td><td><b>'+esc(d.org)+'</b></td><td>'+esc(d.region)+'</td><td>'+esc(d.purpose)+'</td><td>'+won(d.amount)+'</td><td>'+esc(d.period)+'</td><td>'+esc(d.receipt_no)+'</td></tr>').join('')+
+   '</tbody></table></div>'+
+   '<p class="note" style="margin-top:12px">전시용 공개 목록입니다. 기부처 선정과 집행은 관리자 화면에서 이루어집니다.</p></section>';
+};
+
+V['c-impact']=()=>{
+  const rs=DAL.all('reservations').filter(r=>r.user_id===DEMO_USER&&r.status==='완료');
+  const kg=rs.reduce((a,r)=>{const i=DAL.get('items',r.item_id);return a+(i?i.weight_g:0);},0)/1000;
+  const give=rs.reduce((a,r)=>a+Math.round(r.amount*0.1),0), nt=DAL.all('notices');
+  return '<section class="view on"><div class="vt">나의 임팩트</div>'+
+   '<div class="panels three" style="margin-top:16px">'+
+   '<div class="panel" style="text-align:center"><div class="stat" style="color:var(--brand-deep)">'+rs.length+'</div><p class="note">구한 거래</p></div>'+
+   '<div class="panel" style="text-align:center"><div class="stat" style="color:var(--brand-deep)">'+(Math.round(kg*10)/10)+'kg</div><p class="note">절감한 음식</p></div>'+
+   '<div class="panel" style="text-align:center"><div class="stat" style="color:var(--brand-deep)">'+won(give)+'</div><p class="note">내 결제로 쌓인 기부금</p></div></div>'+
+   '<h3 style="margin:30px 0 12px">공지</h3>'+
+   (nt.length===1?'<div class="panel"><b>'+esc(nt[0].title)+'</b><p class="note" style="margin-top:8px">'+esc(nt[0].posted_at)+'</p><p style="margin-top:10px;font-size:15px;line-height:1.7">'+esc(nt[0].body)+'</p><p class="note" style="margin-top:10px">(단일 항목 컬렉션 — 항목 1건 화면 확인용)</p></div>':'<div class="state">공지가 없습니다.</div>')+'</section>';
+};
+
+V['c-support']=()=>{
+  const iq=DAL.all('inquiries');
+  const faqs=[['픽업 예약 시간을 놓치면 어떻게 되나요?','픽업 가능 시간이 끝나면 시스템이 자동으로 거래를 "취소"로 바꿉니다. 늦을 것 같으면 예약 취소를 눌러 주세요. 픽업 마감 30분 전까지 취소하면 다른 이웃이 가져갈 수 있게 "대기"로 되돌아갑니다.'],
+   ['왜 30분 단위로만 예약하나요?','매장이 마감 준비를 하면서 픽업을 처리해야 하기 때문입니다. 매장이 지정한 픽업 가능 시간 안에서 30분 단위로만 시간을 고를 수 있습니다.'],
+   ['알레르기 정보는 믿을 수 있나요?','매장이 등록 단계에서 해당 항목을 반드시 선택해야 하며, 화면에 출처가 함께 표기됩니다.'],
+   ['기부는 어떻게 이루어지나요?','판매 수익의 10%를 현금으로 적립해 매월 초 지역 기부처에 전달하고, 기부처 리스트 화면에 전액과 증빙번호를 공개합니다.'],
+   ['환불은 언제 되나요?','예약 취소 시 전액 환불됩니다. 픽업 시간 초과로 자동 취소된 경우에도 환불 처리됩니다.']];
+  return '<section class="view on"><div class="vt">고객센터</div>'+
+   '<div class="panel" style="margin-top:16px">'+faqs.map(f=>'<details class="acc"><summary>'+esc(f[0])+'</summary><div class="ans">'+esc(f[1])+'</div></details>').join('')+'</div>'+
+   '<div class="panel" style="margin-top:16px"><b>문의하기</b>'+
+   '<select class="field" id="iqType" style="margin-top:10px"><option>주문</option><option>수령</option><option>환불</option><option>기부</option><option>계정</option></select>'+
+   '<textarea class="field" id="iqText" style="margin-top:10px" placeholder="문의 내용을 적어 주세요"></textarea>'+
+   '<button class="btn btn-primary" style="margin-top:10px" id="btnIq">문의 접수</button></div>'+
+   '<h3 style="margin:26px 0 12px">내 문의 '+iq.length+'건</h3>'+
+   '<div class="scroll"><table><thead><tr><th>접수일시</th><th>유형</th><th>내용</th><th>상태</th></tr></thead><tbody>'+
+   iq.map(x=>'<tr><td>'+esc(x.created_at)+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.text)+'</td><td>'+esc(x.status)+'</td></tr>').join('')+'</tbody></table></div></section>';
+};
+
+/* ---------- owner ---------- */
+function myItems(){ return DAL.all('items').filter(i=>i.store_id===DEMO_STORE); }
+V['o-dash']=()=>{
+  const its=myItems(), c=s=>its.filter(i=>i.deal_status===s).length;
+  const done=its.filter(i=>i.deal_status==='완료'), sales=done.reduce((a,i)=>a+i.price_sale,0);
+  const soon=its.filter(i=>i.deal_status==='대기'&&reserveDeadline(i)-CLOCK.min()<=60&&reserveDeadline(i)-CLOCK.min()>=0);
+  const s=DAL.get('stores',DEMO_STORE);
+  return '<section class="view on"><div class="vt">'+esc(s.name)+' · 오늘의 현황</div>'+
+   '<p class="note" style="margin-top:6px">기본 픽업 가능 시간 '+esc(s.pickup_start)+' ~ '+esc(s.pickup_end)+' · 현재 '+CLOCK.hhmm()+'</p>'+
+   (soon.length?'<div class="err" style="margin-top:14px">예약 마감이 1시간 내로 임박한 상품이 '+soon.length+'건 있습니다. 마감 시각이 지나면 자동으로 폐기(취소) 처리됩니다.</div>':'')+
+   '<div class="panels three" style="margin-top:16px">'+
+   [['대기',c('대기')],['예약',c('예약')],['완료',c('완료')],['취소',c('취소')],['회수 금액',won(sales)],['폐기했다면 잃었을 금액',won(done.reduce((a,i)=>a+i.price_orig,0))]]
+   .map(x=>'<div class="panel"><div class="note">'+x[0]+'</div><div class="stat" style="font-size:2.1rem">'+x[1]+'</div></div>').join('')+'</div>'+
+   '<div class="row" style="margin-top:20px"><button class="btn btn-primary" data-go="o-new">상품 등록</button><button class="btn btn-out" data-go="o-deals">거래 관리</button></div></section>';
+};
+
+V['o-new']=()=>{
+  const s=DAL.get('stores',DEMO_STORE);
+  window.__TPL=[['베이커리 쟁반','식빵 1 + 크루아상 2 + 소보로빵 2 (구성은 당일 랜덤)',5000,12000,'실온',['밀','우유','달걀'],800],
+                ['크루아상 5개 세트','플레인 크루아상 3 + 초코 크루아상 2',4500,10000,'실온',['밀','우유','달걀'],450],
+                ['샌드위치 마감 박스','에그마요 1 + 햄치즈 1',6000,13000,'냉장',['밀','우유','달걀'],700]];
+  return '<section class="view on"><div class="vt">상품 등록</div>'+
+   '<p class="note" style="margin-top:8px">사진 1장과 필수값 5개(품목명 · 수량 · 무게 · 판매가 · 픽업 가능 시간)만 넣으면 등록됩니다.</p>'+
+   '<div class="panel" style="margin-top:16px"><b>저장된 템플릿</b><div class="row" style="margin-top:10px">'+
+   window.__TPL.map((t,n)=>'<button class="chip" data-tpl="'+n+'">'+esc(t[0])+'</button>').join('')+'</div></div>'+
+   '<div class="panels two" style="margin-top:14px">'+
+   '<div class="panel"><b>음식 사진</b>'+
+     '<div class="drop" id="dropPhoto">'+(ST.photo?'<img class="photo" src="'+ST.photo+'" alt="등록할 음식 사진 미리보기">':'<div class="note" style="text-align:center;padding:24px 8px">사진을 선택하거나 이곳에 끌어다 놓으세요<br><span style="font-size:12px">JPG · PNG · 최대 긴 변 900px로 자동 축소</span></div>')+'</div>'+
+     '<div class="row" style="margin-top:10px"><label class="btn btn-sm btn-accent" for="photoInput">사진 선택</label>'+
+     '<input type="file" id="photoInput" accept="image/*" class="sr">'+
+     (ST.photo?'<button class="btn btn-sm btn-out" id="btnPhotoClear">사진 지우기</button>':'')+'</div>'+
+     '<p class="note" style="margin-top:8px">사진은 이 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p></div>'+
+   '<div class="panel"><b>필수 입력</b>'+
+     '<input class="field" id="nTitle" style="margin-top:10px" placeholder="품목명 (예: 베이커리 쟁반)">'+
+     '<div class="row" style="margin-top:10px"><input class="field" id="nQty" style="flex:1" placeholder="수량 (개)" inputmode="numeric"><input class="field" id="nWeight" style="flex:1" placeholder="무게 (g)" inputmode="numeric"></div>'+
+     '<div class="row" style="margin-top:10px"><input class="field" id="nPrice" style="flex:1" placeholder="제공 가격 (원)" inputmode="numeric"><input class="field" id="nOrig" style="flex:1" placeholder="원래 가격 (원)" inputmode="numeric"></div>'+
+     '<b style="display:block;margin-top:16px">픽업 가능 시간 <span class="note" style="font-weight:400">(영업시간과 별도)</span></b>'+
+     '<p class="note" style="margin-top:4px">영업시간 '+esc(s.open_at)+'~'+esc(s.close_at)+' / 기본 픽업 '+esc(s.pickup_start)+'~'+esc(s.pickup_end)+'</p>'+
+     '<div class="row" style="margin-top:8px"><input class="field" id="nStart" style="flex:1" placeholder="시작 '+esc(s.pickup_start)+'" value="'+esc(s.pickup_start)+'"><span>~</span><input class="field" id="nEnd" style="flex:1" placeholder="종료 '+esc(s.pickup_end)+'" value="'+esc(s.pickup_end)+'"></div>'+
+     '<p class="note" style="margin-top:8px">소비자는 이 구간 안에서 30분 단위로만 예약할 수 있고, 종료 30분 전에 예약이 마감됩니다.</p></div></div>'+
+   '<div class="panel" style="margin-top:14px"><b>안전 정보 (등록 조건)</b>'+
+     '<div class="row" style="margin-top:10px"><select class="field" id="nStorage" style="flex:1"><option value="">보관 방법 선택 —</option><option>실온</option><option>냉장</option><option>냉동</option></select>'+
+     '<input class="field" id="nExpiry" style="flex:2" placeholder="소비기한 (예: 2026-08-23 06:00)"></div>'+
+     '<div class="row" style="margin-top:10px">'+ALLERGENS.map(a=>'<button class="chip btn-sm" data-nalg="'+esc(a)+'" aria-pressed="false">'+esc(a)+'</button>').join('')+'</div></div>'+
+   '<div id="nMsg" style="margin-top:14px"></div>'+
+   '<button class="btn btn-primary" style="margin-top:8px;width:100%" id="btnNew">등록하기 — 거래 상태 "대기"로 시작</button></section>';
+};
+
+V['o-deals']=()=>{
+  const its=myItems().sort((a,b)=>['예약','대기','완료','취소'].indexOf(a.deal_status)-['예약','대기','완료','취소'].indexOf(b.deal_status));
+  return '<section class="view on"><div class="vt">거래 관리 · 픽업 확인</div>'+
+   (its.length?its.map(i=>{
+    const rs=DAL.all('reservations').find(r=>r.item_id===i.id&&r.status==='예약');
+    return '<div class="panel" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>'+esc(i.title)+' · '+i.qty+'개</b>'+sbadge(i.deal_status)+'</div>'+
+    '<div class="kv"><span>픽업 가능 '+esc(i.pickup_start)+'~'+esc(i.pickup_end)+' · 예약 마감 '+fromMin(reserveDeadline(i))+'</span><b>'+won(i.price_sale)+'</b></div>'+
+    (i.reserved_slot?'<div class="kv"><span>픽업 예약 시간</span><b class="price" style="font-size:1.1rem">'+esc(i.reserved_slot)+'</b></div>':'')+
+    (rs?'<div class="kv"><span>픽업번호</span><b>'+esc(rs.pickup_code)+'</b></div>':'')+
+    '<div class="row" style="margin-top:10px">'+
+    (i.deal_status==='예약'&&rs?'<input class="field" id="pk_'+esc(i.id)+'" style="max-width:150px" placeholder="픽업번호 6자리" inputmode="numeric"><button class="btn btn-sm btn-primary" data-pickup="'+esc(i.id)+'">확인 · 완료 처리</button><button class="btn btn-sm btn-out" data-ocancel="'+esc(rs.id)+'">예약 취소</button>':'')+
+    (i.deal_status==='대기'?'<button class="btn btn-sm btn-out" data-discard="'+esc(i.id)+'">지금 폐기(취소) 처리</button>':'')+
+    (['완료','취소'].includes(i.deal_status)?'<span class="note">종료된 거래입니다.</span>':'')+
+    '</div></div>';}).join(''):'<div class="state" style="margin-top:16px">등록한 거래가 없습니다.</div>')+'</section>';
+};
+
+V['o-items']=()=>{
+  const its=myItems();
+  return '<section class="view on"><div class="vt">내 상품 · 상태</div>'+
+   '<div class="scroll" style="margin-top:16px"><table><thead><tr><th>사진</th><th>품목</th><th>수량</th><th>무게</th><th>제공 가격</th><th>픽업 가능 시간</th><th>거래 상태</th><th>픽업 예약</th></tr></thead><tbody>'+
+   its.map(i=>'<tr><td>'+(i.photo?'<img src="'+i.photo+'" alt="" style="width:44px;height:34px;object-fit:cover;border-radius:6px">':icon(i.icon,30))+'</td>'+
+   '<td>'+esc(i.title)+'</td><td>'+i.qty+'</td><td>'+wgt(i.weight_g)+'</td><td>'+won(i.price_sale)+'</td>'+
+   '<td>'+esc(i.pickup_start)+' ~ '+esc(i.pickup_end)+'</td><td>'+sbadge(i.deal_status)+'</td><td>'+esc(i.reserved_slot||'-')+'</td></tr>').join('')+
+   '</tbody></table></div><p class="note" style="margin-top:12px">이 표의 각 행이 구글 시트 거래 원장의 한 행과 1:1로 대응합니다.</p></section>';
+};
+
+V['o-hours']=()=>{
+  const s=DAL.get('stores',DEMO_STORE);
+  return '<section class="view on"><div class="vt">영업시간 · 픽업 가능 시간</div>'+
+   '<div class="panels two" style="margin-top:16px">'+
+   '<div class="panel"><b>영업시간</b><p class="note" style="margin-top:6px">가게 문을 여는 시간입니다.</p>'+
+   '<div class="row" style="margin-top:10px"><input class="field" id="hOpen" style="flex:1" value="'+esc(s.open_at)+'"><span>~</span><input class="field" id="hClose" style="flex:1" value="'+esc(s.close_at)+'"></div></div>'+
+   '<div class="panel" style="background:var(--tint-y)"><b>기본 픽업 가능 시간</b><p class="note" style="margin-top:6px">영업시간과 <b>별개</b>로, 마감 상품을 내어 줄 수 있는 시간대입니다. 상품 등록 시 기본값으로 채워집니다.</p>'+
+   '<div class="row" style="margin-top:10px"><input class="field" id="pStart" style="flex:1" value="'+esc(s.pickup_start)+'"><span>~</span><input class="field" id="pEnd" style="flex:1" value="'+esc(s.pickup_end)+'"></div>'+
+   '<p class="note" style="margin-top:8px">소비자 예약 슬롯: '+(()=>{const o=[];for(let t=Math.ceil(toMin(s.pickup_start)/30)*30;t<=toMin(s.pickup_end);t+=30)o.push(fromMin(t));return o.join(' · ')||'없음';})()+'</p></div></div>'+
+   '<button class="btn btn-primary" style="margin-top:14px" id="btnHours">저장</button>'+
+   '<div class="panel" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><b>일시 중지</b><p class="note">켜면 모든 상품이 즉시 비노출됩니다.</p></div>'+
+   '<button class="btn btn-sm '+(s.paused?'btn-primary':'btn-out')+'" id="btnPause">'+(s.paused?'중지 중 · 해제하기':'일시 중지')+'</button></div></div></section>';
+};
+
+V['o-settle']=()=>{
+  const done=myItems().filter(i=>i.deal_status==='완료');
+  const sales=done.reduce((a,i)=>a+i.price_sale,0), fee=Math.round(sales*0.05), give=Math.round(sales*0.1);
+  const kg=done.reduce((a,i)=>a+i.weight_g,0)/1000;
+  return '<section class="view on"><div class="vt">정산 · 기부 적립</div>'+
+   '<div class="panels two" style="margin-top:16px"><div class="panel">'+
+   '<div class="kv"><span>완료 거래</span><b>'+done.length+'건</b></div><div class="kv"><span>판매 금액</span><b>'+won(sales)+'</b></div>'+
+   '<div class="kv"><span>수수료 (5%)</span><b>-'+won(fee)+'</b></div><div class="kv"><span><b>정산 예정액</b></span><b class="price">'+won(sales-fee)+'</b></div>'+
+   '<p class="note" style="margin-top:10px">매주 화요일, 전주 월~일 판매분 기준. 첫 달 수수료는 0원입니다.</p></div>'+
+   '<div class="panel" style="text-align:center;background:var(--tint-y)"><div class="badge dark">착한 가게</div>'+
+   '<div class="stat" style="margin-top:14px;font-size:2.4rem">'+won(give)+'</div><p class="note">우리 매장 판매로 쌓인 기부 적립금 (10%)</p>'+
+   '<p class="note" style="margin-top:10px">절감한 음식 '+(Math.round(kg*10)/10)+'kg</p>'+
+   '<button class="btn btn-sm btn-ink" style="margin-top:12px" id="btnShare">공유 이미지 만들기</button></div></div></section>';
+};
+
+/* ---------- admin ---------- */
+V['a-approve']=()=>{
+  const pend=DAL.all('stores').filter(s=>!s.approved);
+  return '<section class="view on"><div class="vt">매장 승인</div>'+
+   (pend.length?pend.map(s=>'<div class="panel" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>'+esc(s.name)+'</b><span class="badge dark">승인 대기</span></div>'+
+   '<div class="kv"><span>'+esc(s.category)+' · '+esc(s.address)+'</span><b>'+esc(s.phone)+'</b></div>'+
+   '<div class="row" style="margin-top:10px"><button class="btn btn-sm btn-primary" data-appr="'+esc(s.id)+'">승인</button><button class="btn btn-sm btn-out" data-rej="'+esc(s.id)+'">반려</button></div>'+
+   '<p class="note" style="margin-top:8px">승인 전에는 이 매장의 상품이 소비자 목록에 노출되지 않습니다.</p></div>').join('')
+   :'<div class="state" style="margin-top:16px">승인 대기 중인 신청이 없습니다.</div>')+
+   '<h3 style="margin:26px 0 12px">승인된 매장 '+DAL.all('stores').filter(s=>s.approved).length+'곳</h3>'+
+   '<div class="scroll"><table><thead><tr><th>매장</th><th>카테고리</th><th>주소</th><th>기본 픽업 시간</th></tr></thead><tbody>'+
+   DAL.all('stores').filter(s=>s.approved).map(s=>'<tr><td>'+esc(s.name)+'</td><td>'+esc(s.category)+'</td><td>'+esc(s.address)+'</td><td>'+esc(s.pickup_start)+' ~ '+esc(s.pickup_end)+'</td></tr>').join('')+
+   '</tbody></table></div></section>';
+};
+
+V['a-status']=()=>{
+  const its=DAL.all('items').sort((a,b)=>toMin(a.pickup_end)-toMin(b.pickup_end));
+  const evs=DAL.all('deal_events').slice(-14).reverse();
+  return '<section class="view on"><div class="vt">거래 상태 자동 전환 엔진</div>'+
+   '<div class="panel" style="margin-top:14px"><b>규칙</b>'+
+   '<div class="kv"><span>대기 → 예약</span><b>소비자 예약(30분 단위 슬롯 선택)</b></div>'+
+   '<div class="kv"><span>예약 → 완료</span><b>매장 픽업번호 확인</b></div>'+
+   '<div class="kv"><span>예약 → 대기</span><b>지금 ≤ 픽업 종료 − 30분 일 때의 예약 취소 (재판매)</b></div>'+
+   '<div class="kv"><span>예약 → 취소</span><b>지금 &gt; 픽업 종료 − 30분 일 때의 예약 취소 / 픽업 시간 초과 미수령</b></div>'+
+   '<div class="kv"><span>대기 → 취소</span><b>지금 &gt; 픽업 종료 − 30분 (예약 마감 경과 · 자동 폐기)</b></div></div>'+
+   '<div class="panel" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>데모 시계 — '+CLOCK.hhmm()+'</b>'+
+   '<span class="row"><button class="btn btn-sm btn-out" data-clk="10">+10분</button><button class="btn btn-sm btn-out" data-clk="30">+30분</button><button class="btn btn-sm btn-accent" data-clk="60">+60분</button><button class="btn btn-sm btn-out" data-clk="reset">초기화</button></span></div>'+
+   '<p class="note" style="margin-top:8px">시계를 옮기면 위 규칙이 즉시 적용됩니다.</p>'+
+   (ST.autolog.length?'<div class="ok" style="margin-top:12px">직전 실행에서 자동 전환된 거래: '+esc(ST.autolog.join(', '))+'</div>':'')+'</div>'+
+   '<div class="scroll" style="margin-top:16px"><table><thead><tr><th>품목</th><th>픽업 가능</th><th>예약 마감</th><th>남은 시간</th><th>현재 상태</th></tr></thead><tbody>'+
+   its.map(i=>{const left=reserveDeadline(i)-CLOCK.min();
+     return '<tr><td>'+esc(i.title)+'</td><td>'+esc(i.pickup_start)+'~'+esc(i.pickup_end)+'</td><td>'+fromMin(reserveDeadline(i))+'</td>'+
+     '<td>'+(i.deal_status==='대기'?(left>=0?left+'분':'경과'):'-')+'</td><td>'+sbadge(i.deal_status)+'</td></tr>';}).join('')+
+   '</tbody></table></div>'+
+   '<h3 style="margin:26px 0 12px">최근 상태 전이 이력</h3>'+
+   '<div class="scroll"><table><thead><tr><th>시각</th><th>품목</th><th>전이</th><th>주체</th><th>사유</th></tr></thead><tbody>'+
+   evs.map(e=>{const i=DAL.get('items',e.item_id);
+     return '<tr><td>'+esc(e.ts)+'</td><td>'+esc(i?i.title:e.item_id)+'</td><td>'+esc(e.from_status||'—')+' → <b>'+esc(e.to_status)+'</b></td><td>'+esc(e.actor)+'</td><td>'+esc(e.reason)+'</td></tr>';}).join('')+
+   '</tbody></table></div></section>';
+};
+
+V['a-donations']=()=>{
+  const ds=DAL.all('donations').sort((a,b)=>b.paid_at.localeCompare(a.paid_at));
+  const im=impact();
+  return '<section class="view on"><div class="vt">기부 집행 관리</div>'+
+   '<div class="panels two" style="margin-top:16px">'+
+   '<div class="panel"><b>적립 현황</b>'+
+   '<div class="kv"><span>완료 거래 판매액</span><b>'+won(im.pool*10)+'</b></div>'+
+   '<div class="kv"><span>기부 적립 (10%)</span><b class="price">'+won(im.pool)+'</b></div>'+
+   '<div class="kv"><span>누적 집행액</span><b>'+won(im.donated)+'</b></div></div>'+
+   '<div class="panel"><b>새 기부 집행</b>'+
+   '<input class="field" id="dOrg" style="margin-top:10px" placeholder="기부처 이름">'+
+   '<div class="row" style="margin-top:10px"><input class="field" id="dRegion" style="flex:1" placeholder="지역 (예: 성동구 성수동1가)"><input class="field" id="dAmount" style="flex:1" placeholder="금액 (원)" inputmode="numeric"></div>'+
+   '<div class="row" style="margin-top:10px"><input class="field" id="dPurpose" style="flex:1" placeholder="사용처 (예: 아동 급식비 지원)"><input class="field" id="dPeriod" style="flex:1" placeholder="대상 기간 (예: 2026년 8월분)"></div>'+
+   '<button class="btn btn-primary" style="margin-top:12px;width:100%" id="btnDonate">기부 집행 등록 · 전시 목록에 반영</button></div></div>'+
+   '<div class="scroll" style="margin-top:16px"><table><thead><tr><th>전달일</th><th>기부처</th><th>지역</th><th>사용처</th><th>금액</th><th>기간</th><th>증빙번호</th></tr></thead><tbody>'+
+   ds.map(d=>'<tr><td>'+esc(d.paid_at)+'</td><td>'+esc(d.org)+'</td><td>'+esc(d.region)+'</td><td>'+esc(d.purpose)+'</td><td>'+won(d.amount)+'</td><td>'+esc(d.period)+'</td><td>'+esc(d.receipt_no)+'</td></tr>').join('')+
+   '</tbody></table></div></section>';
+};
+
+V['a-ops']=()=>{
+  const its=DAL.all('items'), c=s=>its.filter(i=>i.deal_status===s).length, im=impact();
+  return '<section class="view on"><div class="vt">운영 현황</div>'+
+   '<div class="panels three" style="margin-top:16px">'+
+   [['전체 거래',its.length+'건'],['대기',c('대기')+'건'],['예약',c('예약')+'건'],['완료',c('완료')+'건'],['취소(폐기)',c('취소')+'건'],['참여 매장',im.stores+'곳']]
+   .map(x=>'<div class="panel"><div class="note">'+x[0]+'</div><div class="stat" style="font-size:2.1rem">'+x[1]+'</div></div>').join('')+'</div>'+
+   '<div class="panel" style="margin-top:16px"><b>누적 임팩트 (데모 데이터 기준)</b>'+
+   '<div class="kv"><span>절감량</span><b>'+im.kg+'kg</b></div><div class="kv"><span>끼니 환산</span><b>'+im.meals+'식</b></div>'+
+   '<div class="kv"><span>절감 비용</span><b>'+won(im.money)+'</b></div><div class="kv"><span>CO₂e 절감</span><b>'+im.co2+'kg</b></div>'+
+   '<div class="kv"><span>누적 기부 집행</span><b>'+won(im.donated)+'</b></div></div>'+
+   '<div class="row" style="margin-top:16px"><button class="btn btn-out" data-go="a-sheet">거래 원장 열기</button><button class="btn btn-out" data-go="a-data">데이터 정합성 검사</button></div></section>';
+};
+
+V['a-sheet']=()=>{
+  const rows=ledgerRows(), queued=SHEET_QUEUE.length, sent=SHEET_QUEUE.filter(q=>q.sent).length;
+  return '<section class="view on"><div class="vt">구글 시트 거래 원장</div>'+
+   '<p class="note" style="margin-top:8px;max-width:70ch">거래 1건(상품 1건)이 아래 표의 한 행이고, 그대로 구글 시트 한 행이 됩니다. 열 구성과 순서는 시트와 정확히 동일합니다.</p>'+
+   '<div class="panel" style="margin-top:14px"><div class="row" style="justify-content:space-between">'+
+   '<div><b>연결 대상 시트</b><p class="note" style="margin-top:4px;word-break:break-all">'+esc(SHEET.id)+'</p></div>'+
+   '<span class="row"><button class="btn btn-sm btn-primary" id="btnCopyTsv">시트에 붙여넣기용 복사</button><button class="btn btn-sm btn-accent" id="btnCsv">CSV 내려받기</button></span></div>'+
+   '<div class="kv" style="margin-top:12px"><span>전송 큐</span><b>'+queued+'건 적재 / '+sent+'건 전송</b></div>'+
+   '<div class="kv"><span>자동 전송</span><b>'+(SHEET.autoSend?'켜짐':'꺼짐')+'</b></div>'+
+   '<div class="kv"><span>최근 결과</span><b>'+(SHEET.lastResult?esc(SHEET.lastResult):'아직 없음')+'</b></div>'+
+   '<div class="kv"><span>Apps Script 엔드포인트</span><b>'+(SHEET.endpoint?'연결됨 (버전 2)':'미설정')+'</b></div>'+
+   '<input class="field" id="epInput" style="margin-top:10px" placeholder="https://script.google.com/macros/s/.../exec" value="'+esc(SHEET.endpoint)+'">'+
+   '<div class="row" style="margin-top:10px"><button class="btn btn-sm btn-out" id="btnEp">엔드포인트 저장</button>'+
+   '<button class="btn btn-sm '+(SHEET.autoSend?'btn-primary':'btn-out')+'" id="btnAuto">자동 전송 '+(SHEET.autoSend?'끄기':'켜기')+'</button>'+
+   '<button class="btn btn-sm btn-accent" id="btnSyncAll">시트 전체 동기화</button></div>'+
+   '<div class="err" style="margin-top:12px">claude.ai 아티팩트 화면에서는 보안 정책상 외부 요청이 차단되어 자동 전송이 발사되지 않습니다. 이때는 위 <b>복사 / CSV</b>를 쓰세요. <b>ongifood.kr 등 자체 도메인에 배포하면 그대로 동작합니다.</b></div>'+
+   '<details class="acc" style="margin-top:12px"><summary>구글 시트에 붙여넣을 Apps Script 코드 보기</summary><div class="ans"><pre>'+esc(
+'function doPost(e){\n'+
+'  var p = JSON.parse(e.postData.contents);\n'+
+'  var sh = SpreadsheetApp.openById(p.spreadsheetId).getSheets()[0];\n'+
+'  var last = sh.getLastRow();\n'+
+'  sh.getRange(last + 1, 1, 1, p.row.length).setValues([p.row]);\n'+
+'  return ContentService.createTextOutput(JSON.stringify({ok:true}))\n'+
+'    .setMimeType(ContentService.MimeType.JSON);\n'+
+'}\n\n'+
+'// 배포 방법\n'+
+'// 1) 시트에서 확장 프로그램 > Apps Script 열기\n'+
+'// 2) 위 코드 붙여넣고 저장\n'+
+'// 3) 배포 > 새 배포 > 유형: 웹 앱\n'+
+'// 4) 실행 사용자: 나 / 액세스 권한: 모든 사용자\n'+
+'// 5) 생성된 /exec URL 을 위 입력칸에 붙여넣기')+'</pre></div></details></div>'+
+   '<div class="scroll" style="margin-top:16px"><table><thead><tr>'+SHEET.headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+   rows.map(r=>'<tr>'+r.map((c,n)=>'<td'+(n===9?' class="td-status"':'')+'>'+(n===9?sbadge(c):esc(c))+'</td>').join('')+'</tr>').join('')+
+   '</tbody></table></div>'+
+   '<p class="note" style="margin-top:12px">전체 '+rows.length+'행 · 거래 상태는 대기 / 예약 / 완료 / 취소 중 하나만 기록됩니다.</p></section>';
+};
+
+V['a-data']=()=>{
+  const r=verifyData(), q=DAL.quarantine();
+  return '<section class="view on"><div class="vt">데이터 정합성 검사 (verify:data)</div>'+
+   '<div class="'+(r.pass?'ok':'err')+'" style="margin-top:14px">'+(r.pass?'PASS':'FAIL')+' · '+r.passed+'/'+r.total+' 검사 통과 · 정상 '+r.rows+'행 · 격리 '+r.quarantined+'행</div>'+
+   '<div class="scroll" style="margin-top:14px"><table><thead><tr><th>#</th><th>검사</th><th>결과</th><th>실측 출력</th></tr></thead><tbody>'+
+   r.checks.map(c=>'<tr><td>'+c.id+'</td><td>'+esc(c.name)+'</td><td><b>'+(c.pass?'PASS':'FAIL')+'</b></td><td>'+esc(c.detail)+'</td></tr>').join('')+
+   '</tbody></table></div>'+
+   '<h3 style="margin:26px 0 12px">격리(quarantine) '+q.length+'행</h3>'+
+   (q.length?'<div class="scroll"><table><thead><tr><th>테이블</th><th>id</th><th>사유</th></tr></thead><tbody>'+
+   q.map(x=>'<tr><td>'+esc(x.table)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.reasons.join(' · '))+'</td></tr>').join('')+'</tbody></table></div>'
+   :'<div class="state">격리된 레코드가 없습니다.</div>')+
+   '<p class="note" style="margin-top:12px">격리된 레코드는 삭제하지 않고 사유와 함께 보관합니다. 시드 매니페스트에 명시된 의도적 불량 레코드입니다.</p>'+
+   '<div class="row" style="margin-top:16px"><button class="btn btn-primary" id="btnRerun">다시 실행</button></div></section>';
+};
+
+/* ---------------- router ---------------- */
+function render(keep){
+  const ae=document.activeElement, aid=ae&&ae.id, cur=(ae&&ae.selectionStart)||0;
+  $('#rolebar').innerHTML=ROLES.map(r=>'<button class="role '+(ST.role===r.id?'on':'')+'" data-role="'+r.id+'">'+r.label+'</button>').join('');
+  $('#clockbar').innerHTML='<span class="clk">'+CLOCK.hhmm()+'</span>'+
+    '<button class="role" data-clk="30">+30분</button><button class="role" data-clk="reset">↺</button>';
+  const fs=FEATURES.filter(f=>f.role===ST.role);
+  $('#navchips').innerHTML='<button class="chip '+(ST.view==='demo-index'?'on':'')+'" data-go="demo-index">전체 기능</button>'+
+    fs.map(f=>'<button class="chip '+(ST.view===f.id?'on':'')+'" data-go="'+f.id+'">'+esc(f.name.split(' · ')[0])+'</button>').join('');
+  $('#views').innerHTML=(V[ST.view]||V['demo-index'])();
+  if(ST.view==='c-list'){const s=$('#fsort');if(s)s.value=ST.sort;const p=$('#fprice');if(p)p.value=ST.f.price;const d=$('#fdist');if(d)d.value=ST.f.dist;}
+  if(aid){const el=$('#'+aid); if(el&&el.focus){el.focus(); if(el.setSelectionRange){try{el.setSelectionRange(cur,cur);}catch(_){}}}}
+  if(!keep) $('#app').scrollTop=0;
+}
+function go(v){ const f=FEATURES.find(x=>x.id===v); if(f){ if(f.enter) f.enter(); if(f.role!==ST.role) ST.role=f.role; } ST.view=v; render(); }
+function openApp(v){document.body.classList.add('appon');go(v||'demo-index');}
+function closeApp(){document.body.classList.remove('appon');}
+function tick(msg){ const ch=runAutoTransitions(); ST.autolog=ch; render(); paintLanding(); if(ch.length) toast('자동 전환 '+ch.length+'건: '+ch.join(', ')); else if(msg) toast(msg); }
+
+/* ---------------- events ---------------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open-app],[data-go],[data-feat],[data-role],[data-clk],[data-item],[data-cat],[data-now],[data-alg],[data-clear],[data-more],[data-fav],[data-reserve],[data-slot],[data-cancel],[data-reorder],[data-track],[data-review],[data-star],[data-revsave],[data-tpl],[data-nalg],[data-pickup],[data-ocancel],[data-discard],[data-appr],[data-rej]');
+  if(!t) return; const d=t.dataset;
+  if(d.openApp!==undefined){e.preventDefault();openApp(d.openApp);return;}
+  if(d.clk){ if(d.clk==='reset'){CLOCK.reset();toast('시계를 19:00으로 되돌렸습니다');} else CLOCK.advance(Number(d.clk)); tick('시각 '+CLOCK.hhmm()+' — 전환 대상 없음'); return; }
+  if(d.go){go(d.go);return;}
+  if(d.feat){go(d.feat);return;}
+  if(d.role){ST.role=d.role;const f=FEATURES.find(x=>x.role===d.role);ST.view=f?f.id:'demo-index';if(f&&f.enter)f.enter();render();return;}
+  if(d.item){ST.cur.item=d.item;go('c-detail');return;}
+  if(d.cat){ST.f.cats.has(d.cat)?ST.f.cats.delete(d.cat):ST.f.cats.add(d.cat);ST.page=1;render();return;}
+  if(d.now!==undefined){ST.f.now=!ST.f.now;ST.page=1;render();return;}
+  if(d.alg){ST.f.allergy.has(d.alg)?ST.f.allergy.delete(d.alg):ST.f.allergy.add(d.alg);ST.page=1;render();return;}
+  if(d.clear!==undefined){ST.f=newFilters();ST.page=1;render();return;}
+  if(d.more!==undefined){ST.page++;render();return;}
+  if(d.fav){ST.fav.has(d.fav)?ST.fav.delete(d.fav):ST.fav.add(d.fav);toast('즐겨찾기를 변경했습니다');render();return;}
+  if(d.reserve){ST.cur.item=d.reserve;ST.slot='';go('c-reserve');return;}
+  if(d.slot){ST.slot=d.slot;render(true);return;}
+  if(d.cancel){
+    const rs=DAL.get('reservations',d.cancel), it=DAL.get('items',rs.item_id);
+    const back=CLOCK.min()<=reserveDeadline(it);
+    askConfirm('예약을 취소할까요?\n\n지금은 '+CLOCK.hhmm()+', 예약 마감은 '+fromMin(reserveDeadline(it))+'입니다.\n→ '+(back?'다른 고객이 예약할 수 있도록 "대기" 상태로 되돌아갑니다.':'재판매가 불가능해 "취소"(폐기)로 처리됩니다.'),
+      ()=>{const r=cancelReservation(d.cancel,'consumer','');toast(r.ok?('취소 처리: 거래 상태 → '+r.to):r.error);render();paintLanding();});
+    return;}
+  if(d.reorder){ST.cur.item=d.reorder;go('c-detail');return;}
+  if(d.track){ST.cur.rsv=d.track;go('c-track');return;}
+  if(d.review){const el=$('#rev_'+d.review);el.style.display=el.style.display==='none'?'block':'none';return;}
+  if(d.star){const[id,n]=d.star.split('|');$$('#rev_'+id+' .chip').forEach((b,x)=>b.classList.toggle('on',x<Number(n)));$('#rev_'+id).dataset.rating=n;return;}
+  if(d.revsave){
+    const box=$('#rev_'+d.revsave), rating=Number(box.dataset.rating||0);
+    if(!rating){toast('별점을 선택해 주세요');return;}
+    const rs=DAL.get('reservations',d.revsave);
+    const r=DAL.upsertById('reviews',{id:DAL.nextId('rv'),reservation_id:rs.id,store_id:rs.store_id,user_id:DEMO_USER,rating,text:$('#rt_'+d.revsave).value||'후기 없이 별점만 남겼습니다.',photo:false,reply:''});
+    toast(r.ok?'리뷰를 등록했습니다':'등록 실패: '+r.errors.join(', '));render();return;}
+  if(d.tpl){const x=window.__TPL[Number(d.tpl)];
+    $('#nTitle').value=x[0];$('#nPrice').value=x[2];$('#nOrig').value=x[3];$('#nStorage').value=x[4];$('#nQty').value=2;$('#nWeight').value=x[6];
+    $('#nExpiry').value='2026-08-23 06:00';
+    $$('[data-nalg]').forEach(b=>b.setAttribute('aria-pressed',String(x[5].includes(b.dataset.nalg))));
+    toast('템플릿을 불러왔습니다');return;}
+  if(d.nalg){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true');return;}
+  if(d.pickup){
+    const it=DAL.get('items',d.pickup), rs=DAL.all('reservations').find(r=>r.item_id===it.id&&r.status==='예약');
+    const inp=$('#pk_'+d.pickup), code=(inp&&inp.value.trim())||'';
+    if(code && code!==rs.pickup_code){toast('픽업번호가 일치하지 않습니다 (정답: '+rs.pickup_code+')');return;}
+    DAL.upsertById('reservations',{...rs,status:'완료'});
+    const r=setDealStatus(it.id,'완료','owner','픽업번호 확인 · 수령 완료');
+    toast(r.ok?'수령 완료로 처리했습니다 — 시트 원장에 "완료"로 기록됩니다':r.error);render();paintLanding();return;}
+  if(d.ocancel){const r=cancelReservation(d.ocancel,'owner','매장 사정');toast(r.ok?('취소 처리: 거래 상태 → '+r.to):r.error);render();paintLanding();return;}
+  if(d.discard){const r=setDealStatus(d.discard,'취소','owner','매장이 직접 폐기 처리');toast(r.ok?'폐기(취소) 처리했습니다':r.error);render();paintLanding();return;}
+  if(d.appr){DAL.upsertById('stores',{...DAL.get('stores',d.appr),approved:true});toast('승인했습니다');render();return;}
+  if(d.rej){DAL.softDelete('stores',d.rej,'관리자 반려');toast('반려 처리했습니다');render();return;}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='fq'){ST.f.qraw=e.target.value;ST.f.q=e.target.value.trim().length>=2?e.target.value.trim():'';ST.page=1;clearTimeout(window.__d);window.__d=setTimeout(()=>render(true),300);}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='fprice'){ST.f.price=e.target.value;ST.page=1;render();}
+  if(e.target.id==='fdist'){ST.f.dist=e.target.value;ST.page=1;render();}
+  if(e.target.id==='fsort'){ST.sort=e.target.value;ST.page=1;render();}
+  if(e.target.id==='photoInput'&&e.target.files&&e.target.files[0]){
+    shrinkImage(e.target.files[0],data=>{ if(!data){toast('이미지를 읽지 못했습니다');return;} ST.photo=data; render(true); toast('사진을 올렸습니다'); });
+  }
+});
+document.addEventListener('click',e=>{
+  const id=e.target.id;
+  if(id==='btnPay'){
+    const it=DAL.get('items',ST.cur.item);
+    if(!$('#agree').checked){toast('약관에 동의해 주세요');return;}
+    if(!ST.slot){toast('픽업 예정 시간을 선택해 주세요');return;}
+    if(!isReservable(it)){toast('예약할 수 없는 거래입니다');render();return;}
+    const rid=DAL.nextId('rsv');
+    const r=DAL.upsertById('reservations',{id:rid,item_id:it.id,store_id:it.store_id,user_id:DEMO_USER,amount:it.price_sale,
+      slot:ST.slot,pickup_code:String(100000+Math.floor(Math.random()*899999)),status:'예약',created_at:CLOCK.stamp(),cancel_reason:''});
+    if(!r.ok){toast('예약 실패: '+r.errors.join(', '));return;}
+    const s=setDealStatus(it.id,'예약','consumer','픽업 '+ST.slot+' 예약 · 결제 완료',{reserved_slot:ST.slot});
+    if(!s.ok){toast(s.error);return;}
+    ST.cur.rsv=rid;toast('예약이 완료되었습니다 — 거래 상태 "예약"');go('c-track');paintLanding();return;
+  }
+  if(id==='btnPhotoClear'){ST.photo='';render(true);return;}
+  if(id==='btnNew'){
+    const g=x=>($('#'+x)||{}).value||'';
+    const algs=$$('[data-nalg][aria-pressed="true"]').map(b=>b.dataset.nalg);
+    const errs=[];
+    if(!g('nTitle').trim()) errs.push('품목명을 입력해 주세요.');
+    if(!/^\d+$/.test(g('nQty'))||Number(g('nQty'))<1) errs.push('수량은 1 이상의 숫자여야 합니다.');
+    if(!/^\d+$/.test(g('nWeight'))||Number(g('nWeight'))<1) errs.push('무게(g)는 1 이상의 숫자여야 합니다.');
+    if(!/^\d+$/.test(g('nPrice'))) errs.push('제공 가격은 숫자여야 합니다.');
+    const st=g('nStart'), en=g('nEnd');
+    if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(st)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(en)) errs.push('픽업 가능 시간은 HH:MM 형식이어야 합니다.');
+    else if(toMin(en)-toMin(st)<60) errs.push('픽업 가능 시간은 최소 60분 이상이어야 합니다. (30분 단위 슬롯 + 30분 예약 마감 규칙)');
+    if(!g('nStorage')) errs.push('보관 방법을 선택해야 등록할 수 있습니다.');
+    if(!algs.length) errs.push('알레르기 항목을 선택해야 합니다. 없다면 "해당 없음"을 선택하세요.');
+    if(!g('nExpiry').trim()) errs.push('소비기한을 입력해 주세요.');
+    else { const ex=g('nExpiry').trim(), exd=ex.split(' ')[0], exh=ex.split(' ')[1]||'23:59';
+      if(exd==='2026-08-22'&&toMin(exh)<toMin(en||'00:00')) errs.push('소비기한이 픽업 종료 시각보다 이릅니다. 등록할 수 없습니다.'); }
+    if(!ST.photo) errs.push('음식 사진을 1장 올려 주세요.');
+    const box=$('#nMsg');
+    if(errs.length){box.innerHTML='<div class="err">'+errs.map(esc).join('<br>')+'</div>';return;}
+    const price=Number(g('nPrice')), orig=Number(g('nOrig'))||Math.round(price*2.2);
+    const id=DAL.nextId('itm');
+    const r=DAL.upsertById('items',{id,store_id:DEMO_STORE,title:g('nTitle').trim(),components:g('nTitle').trim()+' (사장님 등록 구성)',
+      category:DAL.get('stores',DEMO_STORE).category,qty:Number(g('nQty')),weight_g:Number(g('nWeight')),price_orig:orig,price_sale:price,
+      pickup_start:st,pickup_end:en,expiry_at:g('nExpiry').trim(),storage:g('nStorage'),allergens:algs,cooked_hours:2,distance_m:320,
+      icon:'i-bread',photo:ST.photo,deal_status:'대기',reserved_slot:'',listed_at:CLOCK.stamp()});
+    if(r.ok){ logDeal(id,'','대기','owner','상품 등록'); SheetSync.push(DAL.get('items',id),'상품 등록');
+      box.innerHTML='<div class="ok">등록되었습니다. 거래 상태 "대기"로 소비자 목록에 즉시 노출되고, 시트 원장에 한 행이 추가됩니다.</div>';
+      ST.photo=''; toast('등록 완료 — 소비자 화면에서 확인해 보세요'); paintLanding(); }
+    else box.innerHTML='<div class="err">'+esc(r.errors.join(' · '))+'</div>';
+    return;
+  }
+  if(id==='btnHours'){
+    const s=DAL.get('stores',DEMO_STORE);
+    const r=DAL.upsertById('stores',{...s,open_at:$('#hOpen').value,close_at:$('#hClose').value,pickup_start:$('#pStart').value,pickup_end:$('#pEnd').value});
+    toast(r.ok?'영업시간과 픽업 가능 시간을 저장했습니다':'형식 오류: '+r.errors.join(', '));render();return;}
+  if(id==='btnPause'){const s=DAL.get('stores',DEMO_STORE);DAL.upsertById('stores',{...s,paused:!s.paused});
+    toast(!s.paused?'일시 중지했습니다':'일시 중지를 해제했습니다');render();return;}
+  if(id==='btnDonate'){
+    const g=x=>($('#'+x)||{}).value.trim()||'';
+    if(!g('dOrg')||!/^\d+$/.test(g('dAmount'))){toast('기부처와 금액(숫자)을 입력해 주세요');return;}
+    const n=DAL.all('donations').length+1;
+    const r=DAL.upsertById('donations',{id:DAL.nextId('dn'),org:g('dOrg'),region:g('dRegion')||'성동구',purpose:g('dPurpose')||'식사 지원',
+      amount:Number(g('dAmount')),paid_at:CLOCK.day,period:g('dPeriod')||'2026년 8월분',receipt_no:'ONGI-2608-'+String(n).padStart(2,'0')});
+    toast(r.ok?'기부 집행을 등록했습니다 — 소비자 전시 목록에 반영됩니다':'실패: '+r.errors.join(', '));render();paintLanding();return;}
+  if(id==='btnCopyTsv'){
+    const ta=document.createElement('textarea'); ta.value=SheetSync.tsv();
+    ta.style.cssText='position:fixed;left:-9999px'; document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(_){}
+    ta.remove(); toast(ok?'거래 원장 '+ledgerRows().length+'행을 복사했습니다. 시트 A1 에 붙여넣으세요':'복사에 실패했습니다. CSV 내려받기를 이용해 주세요');
+    return;}
+  if(id==='btnCsv'){ downloadCsv(); return; }
+  if(id==='btnEp'){
+    const val=$('#epInput').value.trim();
+    if(val && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(val)){
+      toast('https://script.google.com/macros/s/.../exec 형식의 주소만 저장할 수 있습니다'); return; }
+    SHEET.endpoint=val;
+    toast(val?'엔드포인트를 저장했습니다 (외부 요청이 허용된 환경에서 자동 전송됩니다)':'엔드포인트를 비웠습니다'); render(); return;}
+  if(id==='btnAuto'){ SHEET.autoSend=!SHEET.autoSend;
+    toast(SHEET.autoSend?'자동 전송을 켰습니다 — 거래 상태가 바뀔 때마다 시트에 기록됩니다':'자동 전송을 껐습니다 — 시트에 쓰지 않습니다'); render(); return;}
+  if(id==='btnSyncAll'){
+    askConfirm('구글 시트의 거래 원장을 이 앱의 현재 상태('+ledgerRows().length+'행)로 통째로 교체합니다.\n시트에 직접 입력한 내용이 있다면 사라집니다. 계속할까요?',
+      async()=>{ const r=await SheetSync.replaceAll(); toast(r.ok?'전체 동기화를 전송했습니다. 시트를 확인해 주세요':'실패: '+r.error); render(); });
+    return;}
+  if(id==='btnIq'){const txt=$('#iqText').value.trim();if(!txt){toast('문의 내용을 입력해 주세요');return;}
+    const r=DAL.upsertById('inquiries',{id:DAL.nextId('iq'),type:$('#iqType').value,text:txt,contact_masked:'****-4820',status:'접수',created_at:CLOCK.stamp()});
+    toast(r.ok?'문의가 접수되었습니다':'접수 실패');render();return;}
+  if(id==='btnRerun'){render();toast('verify:data 를 다시 실행했습니다');return;}
+  if(id==='btnShare'){toast('데모 빌드에서는 이미지 생성이 비활성화되어 있습니다');return;}
+  if(id==='btnClose'){closeApp();return;}
+  if(id==='btnReset'){DAL.reset();ST.fav=new Set(['st_01']);ST.cur={item:null,rsv:null};ST.slot='';ST.photo='';ST.autolog=[];
+    ST.f=newFilters();ST.page=1;render();paintLanding();toast('데모 데이터와 시계를 처음 상태로 되돌렸습니다');return;}
+});
+/* 사진 드래그 앤 드롭 */
+document.addEventListener('dragover',e=>{ if(e.target.closest('#dropPhoto')){e.preventDefault();e.target.closest('#dropPhoto').classList.add('over');} });
+document.addEventListener('dragleave',e=>{ const d=e.target.closest('#dropPhoto'); if(d) d.classList.remove('over'); });
+document.addEventListener('drop',e=>{
+  const d=e.target.closest('#dropPhoto'); if(!d) return; e.preventDefault(); d.classList.remove('over');
+  const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f&&/^image\//.test(f.type)) shrinkImage(f,data=>{ if(data){ST.photo=data;render(true);toast('사진을 올렸습니다');} });
+});
+async function downloadCsv(){
+  const name='ongi-거래원장-'+CLOCK.day.replace(/-/g,'')+'.csv', data=SheetSync.csv();
+  try{ const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ await dl.save({filename:name,data}); toast('CSV 를 저장했습니다'); return; } }catch(_){}
+  try{ const a=document.createElement('a');
+    a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(data); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    toast('CSV 내려받기를 시작했습니다'); }
+  catch(_){ toast('이 환경에서는 파일 저장이 차단됩니다. "시트에 붙여넣기용 복사"를 이용해 주세요'); }
+}
+
+/* ---------------- landing ---------------- */
+function paintLanding(){
+  const items=DAL.all('items').filter(i=>isReservable(i)&&storeOf(i).approved).sort((a,b)=>pct(b)-pct(a)).slice(0,8);
+  const rail=$('#railToday'); if(rail) rail.innerHTML=items.length?items.map(itemCard).join(''):'<div class="state" style="min-width:280px">지금 예약 가능한 상품이 없습니다.</div>';
+  const im=impact(), box=$('#impactStats');
+  if(box) box.innerHTML=[[won(im.donated),'누적 현금 기부액'],[DAL.all('donations').length+'곳','기부처'],[im.kg+'kg','구조된 음식'],[im.stores+'곳','참여 가게']]
+    .map(x=>'<div><div class="stat" style="color:var(--accent)">'+x[0]+'</div><p class="muted" style="margin-top:8px">'+x[1]+'</p></div>').join('');
+  const dl=$('#donorList');
+  if(dl) dl.innerHTML=DAL.all('donations').sort((a,b)=>b.paid_at.localeCompare(a.paid_at)).slice(0,4)
+    .map(d=>'<div class="card pad hov"><div class="row" style="justify-content:space-between"><b>'+esc(d.org)+'</b><span class="badge">'+won(d.amount)+'</span></div>'+
+      '<p class="note" style="margin-top:8px">'+esc(d.region)+' · '+esc(d.purpose)+'</p><p class="note">'+esc(d.paid_at)+' 전달 · '+esc(d.period)+'</p></div>').join('');
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.addEventListener('DOMContentLoaded',()=>{
+  runAutoTransitions(); paintLanding();
+  const revs=$$('main section > .wrap > *, main .cards > *, main .steps > *');
+  revs.forEach((el,n)=>{el.classList.add('rev');el.style.transitionDelay=Math.min(n%4*40,120)+'ms';io.observe(el);});
+  setTimeout(()=>revs.forEach(el=>el.classList.add('in')),1500);
+  const nf=$('#notifyForm'); if(nf) nf.addEventListener('submit',e=>{e.preventDefault();
+    const v=$('#notifyInput').value.trim(); toast(v?'알림 신청이 접수되었습니다 (데모 — 저장되지 않습니다)':'연락처를 입력해 주세요'); if(v) nf.reset();});
+  render();
+});
+window.ONGI={DEMO_MODE,DAL,verifyData,health:healthCheck,go,openApp,closeApp,FEATURES,SEED_MANIFEST,state:ST,
+  CLOCK,runAutoTransitions,cancelReservation,setDealStatus,slotsFor,reserveDeadline,isReservable,SHEET,SheetSync,ledgerRows,SHEET_QUEUE};
+</script>
+</body>
+</html>
