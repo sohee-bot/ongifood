@@ -18,8 +18,10 @@ $src  = Join-Path $root 'index.html'
 $dist = Join-Path $root 'dist'
 $out  = Join-Path $dist 'artifact.html'
 
-# 로고는 밝은 배경용 / 어두운 배경용 두 벌만 본문에서 <img> 로 쓰인다.
-$inline = @('logo-h.png', 'logo-h-light.png')
+# 본문에서 <img> 로 쓰이는 파일은 전부 인라인해야 한다. 아티팩트 CSP 가
+# 외부 호스트 이미지를 막아서, 남겨 두면 깨진 이미지로 나온다.
+$inline = @('logo-h.png', 'logo-h-light.png',          # 헤더·푸터 로고
+            'case-01-daechi.jpg', 'case-02-eoullim.jpg') # 첫 전달 사례 사진
 
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
 $lines = [IO.File]::ReadAllLines($src, [Text.Encoding]::UTF8)
@@ -46,11 +48,18 @@ $html = ($head + '' + $body) -join "`n"
 
 foreach ($name in $inline) {
   $path = Join-Path $root "assets/$name"
-  if (-not (Test-Path $path)) { throw "로고 파일이 없습니다: $path" }
+  if (-not (Test-Path $path)) { throw "에셋 파일이 없습니다: $path" }
   $ref = "/assets/$name"
   $n = ([regex]::Matches($html, [regex]::Escape($ref))).Count
-  if ($n -eq 0) { throw "$ref 참조가 index.html 에 없습니다 — 로고 경로가 바뀌었는지 확인하세요" }
-  $html = $html.Replace($ref, 'data:image/png;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($path)))
+  if ($n -eq 0) { throw "$ref 참조가 index.html 에 없습니다 — 에셋 경로가 바뀌었는지 확인하세요" }
+  $mime = switch ([IO.Path]::GetExtension($name).ToLower()) {
+    '.png'  { 'image/png' }
+    '.jpg'  { 'image/jpeg' }
+    '.jpeg' { 'image/jpeg' }
+    '.webp' { 'image/webp' }
+    default { throw "인라인할 수 없는 형식입니다: $name" }
+  }
+  $html = $html.Replace($ref, "data:$mime;base64," + [Convert]::ToBase64String([IO.File]::ReadAllBytes($path)))
   "  인라인 $name  ($n 곳)"
 }
 
